@@ -1,0 +1,22 @@
+# Reference sources are local development inputs, never part of this fork.
+References/*
+!References/README.md
+!References/provenance/
+References/provenance/*
+!References/provenance/references.json
+!References/provenance/token-action-hud-core-2.1.2.module.json
+!References/provenance/castles-and-crusades-2.0.6.system.json
+Archive/
+RuntimeTests/*
+!RuntimeTests/README.md
+Scratch/
+Backups/
+dist/
+node_modules/
+.npm-cache/
+coverage/
+*.log
+.env
+.env.*
+Thumbs.db
+.DS_Store

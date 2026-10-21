@@ -1,0 +1,115 @@
+{
+  "id": "castles-and-crusades",
+  "title": "Castles & Crusades: The Role Playing Game",
+  "description": "Troll Lord Games presents Castles &amp; Crusades: The Role Playing Game for FoundryVTT! To learn about additional adventures please visit https://www.trolllord.com/",
+  "version": "2.0.6",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "url": "https://trolllord.com/castles-crusades/",
+  "manifest": "https://gitlab.com/api/v4/projects/36291450/packages/generic/castles-and-crusades/latest/system.json",
+  "download": "https://gitlab.com/troll-lord/foundry-vtt/ruleset/castles-and-crusades/-/releases/v2.0.6/downloads/castles-and-crusades-v2.0.6.zip",
+  "license": "LICENSE.txt",
+  "authors": [
+    {
+      "name": "Troll Lord Games",
+      "url": "https://trolllord.com/castles-crusades/"
+    },
+    {
+      "name": "Dan Tesch",
+      "discord": "dt357",
+      "url": "https://www.youtube.com/@DanTesch"
+    }
+  ],
+  "esmodules": [
+    "data-models.js",
+    "castles_crusades.js",
+    "scripts/sheets.js"
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {
+        "htmlFields": [
+          "appearance",
+          "biography"
+        ]
+      },
+      "monster": {
+        "htmlFields": [
+          "biography"
+        ]
+      },
+      "unit": {
+        "htmlFields": [
+          "biography",
+          "notes.value",
+          "spells.value"
+        ]
+      }
+    },
+    "Item": {
+      "container": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "item": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "weapon": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "armor": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "spell": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "feature": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    }
+  },
+  "styles": [
+    "styles/castles_crusades.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json",
+      "flags": {}
+    },
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json",
+      "flags": {}
+    }
+  ],
+  "media": [
+    {
+      "type": "setup",
+      "url": "systems/castles-and-crusades/assets/cnc-repo.webp",
+      "thumbnail": "systems/castles-and-crusades/assets/cnc-thumbnail.webp"
+    }
+  ],
+  "initiative": "1d10",
+  "grid": {
+    "distance": 5,
+    "units": "ft"
+  },
+  "primaryTokenAttribute": "hitPoints",
+  "socket": true
+}

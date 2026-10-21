@@ -1,25 +1,64 @@
 {
-    "id": "fvtt-token-action-hud-castles-and-crusades",
-    "title": "Token Action HUD Castles & Crusades",
-    "description": "TAH addon for Castles & Crusades ruleset",
-    "version": "1.0.5",
-    "authors": {
-      "name": "FistanRaist"
+  "id": "token-action-hud-cnc-reforged",
+  "title": "Token Action HUD C&C Reforged",
+  "description": "Beta HUD integration for Castles & Crusades 2.0.6. Known Core 2.1.2 customization/resize issues; client reload can restore the HUD. See RELEASE-NOTES.md. Full stable acceptance remains open.",
+  "version": "0.1.1-beta.1",
+  "authors": [
+    {
+      "name": "DT357",
+      "url": "https://github.com/DT357"
     },
-    "compatibility": {
-      "minimum": "12",
-      "verified": "13"
-    },
-    "relationships": {
-      "systems": [{ "id": "castles-and-crusades", "type": "system", "compatibility": { "minimum": "1.0.4" } }],
-      "requires": [
-        { "id": "token-action-hud-core", "type": "module", "minimum": "2.0.11" },
-        { "id": "socketlib", "type": "module" }
-      ]
-    },
-    "esmodules": ["module.js"],
-    "styles": ["styles/tah-cnc.css"],
-    "url": "https://github.com/FistanRaist/fvtt-token-action-hud-castles-and-crusades",
-    "manifest": "https://github.com/FistanRaist/fvtt-token-action-hud-castles-and-crusades/releases/latest/download/module.json",
-    "download": "https://github.com/FistanRaist/fvtt-token-action-hud-castles-and-crusades/releases/download/v1.0.5/fvtt-token-action-hud-castles-and-crusades.zip"
+    {
+      "name": "FistanRaist",
+      "url": "https://github.com/FistanRaist"
+    }
+  ],
+  "license": "LICENSE.txt",
+  "compatibility": {
+    "minimum": "13.351",
+    "maximum": "14.999"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "castles-and-crusades",
+        "type": "system",
+        "compatibility": {
+          "minimum": "2.0.6",
+          "maximum": "2.0.6"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "token-action-hud-core",
+        "type": "module",
+        "compatibility": {
+          "minimum": "2.1.2",
+          "maximum": "2.1.999"
+        }
+      },
+      {
+        "id": "socketlib",
+        "type": "module"
+      }
+    ]
+  },
+  "esmodules": [
+    "module.js"
+  ],
+  "styles": [
+    "styles/tah-cnc.css"
+  ],
+  "url": "https://github.com/DT357/token-action-hud-cnc-reforged",
+  "manifest": "https://github.com/DT357/token-action-hud-cnc-reforged/releases/download/v0.1.1-beta.1/module.json",
+  "download": "https://github.com/DT357/token-action-hud-cnc-reforged/releases/download/v0.1.1-beta.1/token-action-hud-cnc-reforged.zip",
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "languages/en.json"
+    }
+  ],
+  "readme": "https://github.com/DT357/token-action-hud-cnc-reforged/blob/v0.1.1-beta.1/RELEASE-NOTES.md"
 }

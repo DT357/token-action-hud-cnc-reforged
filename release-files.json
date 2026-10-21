@@ -1,0 +1,13 @@
+[
+  "module.json",
+  "module.js",
+  "RELEASE-NOTES.md",
+  "scripts/constants.js",
+  "scripts/system-manager.js",
+  "scripts/action-handler.js",
+  "scripts/roll-handler.js",
+  "scripts/cnc-workflows.js",
+  "languages/en.json",
+  "styles/tah-cnc.css",
+  "LICENSE.txt"
+]

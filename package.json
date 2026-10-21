@@ -1,0 +1,24 @@
+{
+  "name": "token-action-hud-cnc-reforged",
+  "version": "0.1.1-beta.1",
+  "private": true,
+  "type": "module",
+  "description": "Development fork of Token Action HUD for Castles & Crusades",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DT357/token-action-hud-cnc-reforged.git"
+  },
+  "scripts": {
+    "check": "node scripts/validate.mjs && npm test",
+    "test": "node --test test/scaffold.test.mjs test/core-registration.test.mjs test/actions.test.mjs test/dispatch.test.mjs test/workflows.test.mjs test/package-validation.test.mjs",
+    "test:compatibility": "node --test test/legacy-compatibility.test.mjs",
+    "test:conformance": "node --test test/reference-conformance.test.mjs test/core-conformance.test.mjs",
+    "verify:references": "node scripts/verify-references.mjs",
+    "build": "node scripts/validate.mjs && node scripts/package.mjs",
+    "package:zip": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1"
+  }
+}

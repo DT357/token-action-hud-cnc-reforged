@@ -1,0 +1,94 @@
+{
+  "date": "2026-10-04",
+  "absolutePath": "F:\\Projects\\Foundry Development\\Modules\\token-action-hud-cnc-reforged",
+  "initialState": {
+    "existingWork": [],
+    "gitRepository": false,
+    "directoryEmpty": true
+  },
+  "upstreamCloneStateBeforeEdits": {
+    "branch": "main",
+    "tracking": "origin/main",
+    "worktree": "single primary checkout",
+    "head": "ddf1193c3716fb4ed97e9a1e6009ee6fbdb77eb6",
+    "porcelain": [],
+    "remotes": [
+      "origin https://github.com/FistanRaist/fvtt-token-action-hud-castles-and-crusades.git"
+    ]
+  },
+  "currentState": {
+    "upstreamTracking": "",
+    "branch": "main",
+    "remotes": [
+      "origin\thttps://github.com/DT357/token-action-hud-cnc-reforged.git (fetch)",
+      "origin\thttps://github.com/DT357/token-action-hud-cnc-reforged.git (push)",
+      "upstream\thttps://github.com/FistanRaist/fvtt-token-action-hud-castles-and-crusades.git (fetch)",
+      "upstream\thttps://github.com/FistanRaist/fvtt-token-action-hud-castles-and-crusades.git (push)"
+    ],
+    "completePorcelain": [
+      " M CHANGELOG.md",
+      " M README.md",
+      " M module.js",
+      " M module.json",
+      "?? .editorconfig",
+      "?? .gitattributes",
+      "?? .github/workflows/validate.yml",
+      "?? .gitignore",
+      "?? .nvmrc",
+      "?? AGENTS.md",
+      "?? Docs/COMPATIBILITY.md",
+      "?? Docs/IMPLEMENTATION-PLAN.md",
+      "?? Docs/SCAFFOLD-RECORD.json",
+      "?? Docs/VALIDATION.md",
+      "?? Handoffs/CURRENT.md",
+      "?? References/README.md",
+      "?? References/provenance/references.json",
+      "?? References/provenance/token-action-hud-core-2.1.2.module.json",
+      "?? RuntimeTests/README.md",
+      "?? package-lock.json",
+      "?? package.json",
+      "?? release-files.json",
+      "?? scripts/package.mjs",
+      "?? scripts/package.ps1",
+      "?? scripts/validate.mjs",
+      "?? scripts/verify-references.mjs",
+      "?? test/legacy-compatibility.test.mjs",
+      "?? test/scaffold.test.mjs"
+    ],
+    "head": "ddf1193c3716fb4ed97e9a1e6009ee6fbdb77eb6",
+    "worktrees": [
+      "worktree F:/Projects/Foundry Development/Modules/token-action-hud-cnc-reforged",
+      "HEAD ddf1193c3716fb4ed97e9a1e6009ee6fbdb77eb6",
+      "branch refs/heads/main",
+      ""
+    ],
+    "historyCommits": 16
+  },
+  "referenceLock": "References/provenance/references.json",
+  "intentionalChanges": [
+    "fork manifest and installation identity",
+    "development tooling, tests, metadata and records",
+    "local Git remote configuration"
+  ],
+  "excludedFromReleases": [
+    "References",
+    "Archive",
+    "RuntimeTests",
+    "Docs",
+    "Handoffs",
+    "scripts",
+    "test",
+    ".git",
+    "node_modules",
+    "Scratch",
+    "Backups"
+  ],
+  "retainedOriginals": [
+    "References/fvtt-token-action-hud-castles-and-crusades",
+    "Archive/References/castles-and-crusades-1.0.6"
+  ],
+  "externalPublication": false,
+  "liveDeployment": false,
+  "runtimeAcceptance": "not run; isolated installations/worlds not configured",
+  "generatedArchiveSha256": "2ee2a916458b2397d5a4335ce4ef64ea5d7cac5f76ff3f52b1fbf399f30d0617"
+}

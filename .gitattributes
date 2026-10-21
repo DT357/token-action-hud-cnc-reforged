@@ -1,0 +1,17 @@
+* text=auto
+*.js text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.ps1 text eol=lf
+
+# Preserve inherited blob bytes; avoid turning identity edits into full-file diffs.
+module.js -text whitespace=cr-at-eol
+module.json -text whitespace=cr-at-eol
+README.md -text whitespace=cr-at-eol
+CHANGELOG.md -text whitespace=cr-at-eol
+LICENSE.txt -text whitespace=cr-at-eol
+styles/tah-cnc.css -text whitespace=cr-at-eol
+# The provenance hash describes the original PowerShell serialization.
+References/provenance/token-action-hud-core-2.1.2.module.json -text whitespace=cr-at-eol

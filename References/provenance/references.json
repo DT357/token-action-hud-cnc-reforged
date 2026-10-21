@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "acquiredOn": "2026-10-04",
+  "coreRelease": {
+    "localManifest": "References/provenance/token-action-hud-core-2.1.2.module.json",
+    "sha256": "f1c027de01723a61310aee9f654a3e7e52dbc0cafefee129559970c179cf4d66",
+    "note": "Published release manifest is 2.1.2; source module.json at the release commit still reads 2.1.0.",
+    "version": "2.1.2",
+    "manifestUrl": "https://github.com/Larkinabout/fvtt-token-action-hud-core/releases/download/2.1.2/module.json"
+  },
+  "references": [
+    {
+      "origin": "https://github.com/FistanRaist/fvtt-token-action-hud-castles-and-crusades.git",
+      "sourceManifest": "module.json",
+      "state": "detached HEAD; no upstream tracking; clean",
+      "sourceManifestVersion": "1.0.5",
+      "files": [
+        {
+          "path": "module.json",
+          "sha256": "4ceb7016f3c37dfb1ac6f28b85a843596d165505ee342568ed53bb22092e43dd"
+        },
+        {
+          "path": "module.js",
+          "sha256": "8499bbad1e51aa6cd6a4823fea1da56cee4b9265d943f9555bcef373949f2ee3"
+        },
+        {
+          "path": "LICENSE.txt",
+          "sha256": "7975e069e5f37e6e8377372233c0cf22e0034168a5ee809611d06c68d66d96eb"
+        }
+      ],
+      "requestedRef": "main",
+      "license": "MIT; original placeholder copyright notice preserved",
+      "path": "References/fvtt-token-action-hud-castles-and-crusades",
+      "commit": "ddf1193c3716fb4ed97e9a1e6009ee6fbdb77eb6",
+      "role": "pristine-original-hud"
+    },
+    {
+      "origin": "https://gitlab.com/troll-lord/foundry-vtt/ruleset/castles-and-crusades.git",
+      "sourceManifest": "system.json",
+      "state": "detached HEAD; no upstream tracking; clean",
+      "sourceManifestVersion": "2.0.6",
+      "files": [
+        {
+          "path": "system.json",
+          "sha256": "8db6cea4ecf7bbc2bd3b975b97d06aed97c735e3f10b163cf0d9e77fd4247263"
+        },
+        {
+          "path": "data-models.js",
+          "sha256": "b94a6b420827726a1ce7964347e667046df098dcc729a879c7a039c4f6e41db0"
+        },
+        {
+          "path": "castles_crusades.js",
+          "sha256": "1cb9e15f5208baaac448c85368701f4b096e55c8a1eb7df51401b658b91324d6"
+        },
+        {
+          "path": "scripts/actor-sheet.js",
+          "sha256": "e870ee230437ef83be14832c80f8756fddb7529e708bd4bb8f21ee4998806af9"
+        },
+        {
+          "path": "scripts/roll-helpers.js",
+          "sha256": "03fc1130cb6cbe806888786870877332a82539f8e5d82c446e84094df5cb464f"
+        },
+        {
+          "path": "scripts/roll-mode-helpers.js",
+          "sha256": "42171f516469b99625dd614864595f2ac207dfc2a42a45dc3e96790f63519789"
+        },
+        {
+          "path": "scripts/item-roll-helpers.js",
+          "sha256": "bb3a092c5856574cfba3035d06f6866243591b802a42ff2c04f37279d316b197"
+        },
+        {
+          "path": "LICENSE.txt",
+          "sha256": "2819c0efae7588fdc1d74d6eae4390c447465b1b53a81c5c3b2f629ad5e3e8c9"
+        },
+        {
+          "path": "scripts/actor-combat-workflow.js",
+          "sha256": "14d6213697f82d62af43176d09bb59ff12d35309a7567416ae79760331cb5fcf"
+        },
+        {
+          "path": "scripts/weapon-roll-authorization.js",
+          "sha256": "4cd595af1e89016a7eba3fd187c172d1a7cae39bb972e91257d4008cd9744c17"
+        },
+        {
+          "path": "styles/castles_crusades.css",
+          "sha256": "0237ab51d855d8663fa19eaaeb3ee428b0fe460b9f81b3f3b8c2efb001113502"
+        }
+      ],
+      "requestedRef": "v2.0.6",
+      "license": "MIT software; compendium content and product assets excluded",
+      "path": "References/castles-and-crusades",
+      "commit": "2f41879974cb483f2119da6d66439f5350dc5748",
+      "role": "current-system",
+      "acquiredOn": "2026-10-21"
+    },
+    {
+      "origin": "https://github.com/Larkinabout/fvtt-token-action-hud-core.git",
+      "sourceManifest": "module.json",
+      "state": "detached HEAD; no upstream tracking; clean",
+      "sourceManifestVersion": "2.1.0",
+      "files": [
+        {
+          "path": "module.json",
+          "sha256": "bcdb0964c680bdd44210408285c47d5e380aa0eb1fc18cfa0be5f088332a378c"
+        },
+        {
+          "path": "module/core/utils.mjs",
+          "sha256": "3a3de7e30a5e10fa270ca6365e4a302f12ce7b14a5a5e81394bd919820faaac1"
+        },
+        {
+          "path": "module/main.mjs",
+          "sha256": "87c8f9cf5427f90c325b7192e8a987f7476bd549d27a090639ad615787a23dce"
+        },
+        {
+          "path": "module/core/api.mjs",
+          "sha256": "c072236d109bcce4487dd85911a5c691d75eca890e80e424416711608bacb9fc"
+        }
+      ],
+      "requestedRef": "2.1.2",
+      "license": "CC BY 4.0 and Foundry module development EULA per upstream README; reference-only",
+      "path": "References/token-action-hud-core",
+      "commit": "ec6457e91ddd928cca2c658191339a9524ec4bc1",
+      "role": "current-hud-dependency"
+    },
+    {
+      "origin": "https://gitlab.com/troll-lord/foundry-vtt/ruleset/castles-and-crusades.git",
+      "sourceManifest": "src/system.json",
+      "state": "detached HEAD; no upstream tracking; clean",
+      "sourceManifestVersion": "1.0.6",
+      "files": [
+        {
+          "path": "src/system.json",
+          "sha256": "35577a490247830a48ca7e05fdccc8a7138285943563b682afb15c5da6e78752"
+        },
+        {
+          "path": "src/template.yml",
+          "sha256": "05b241b35eb8aea7025b1bf313ded921fe24d2b69d81ceaef91a0661eda2dd1b"
+        },
+        {
+          "path": "src/module/documents/item.ts",
+          "sha256": "3f0fc642c8f57d73f0521ba4ddf8a0c19df8ccda6130e028b2605935d9eb5aec"
+        },
+        {
+          "path": "src/module/sheets/actor-sheet.ts",
+          "sha256": "e9eba8602f8d373a974e6a0c96f3a78fbf949cd9c32cb379375842ec9179d487"
+        },
+        {
+          "path": "LICENSE.txt",
+          "sha256": "2819c0efae7588fdc1d74d6eae4390c447465b1b53a81c5c3b2f629ad5e3e8c9"
+        }
+      ],
+      "requestedRef": "v1.0.6",
+      "license": "MIT software; compendium content and product assets excluded",
+      "path": "Archive/References/castles-and-crusades-1.0.6",
+      "commit": "2c4b746e629442ea78d21ee49efbdf2a7e8a812f",
+      "role": "historical-system"
+    },
+    {
+      "origin": "https://gitlab.com/troll-lord/foundry-vtt/ruleset/castles-and-crusades.git",
+      "sourceManifest": "system.json",
+      "state": "detached HEAD; no upstream tracking; clean",
+      "sourceManifestVersion": "2.0.5",
+      "files": [
+        {
+          "path": "system.json",
+          "sha256": "669d79a877d0cb6b5e4e46e887d21a921dabbf2a5fe1fb895d27084223aef3b6"
+        },
+        {
+          "path": "data-models.js",
+          "sha256": "b94a6b420827726a1ce7964347e667046df098dcc729a879c7a039c4f6e41db0"
+        },
+        {
+          "path": "castles_crusades.js",
+          "sha256": "0bbbd2de654d1f30fa00279d76a909b606b715f971406feac559783c9f353bbe"
+        },
+        {
+          "path": "scripts/actor-sheet.js",
+          "sha256": "261159842128438aa379614858a5fa68c7e68603ad2be82b619c78b63f3020f6"
+        },
+        {
+          "path": "scripts/roll-helpers.js",
+          "sha256": "03fc1130cb6cbe806888786870877332a82539f8e5d82c446e84094df5cb464f"
+        },
+        {
+          "path": "scripts/roll-mode-helpers.js",
+          "sha256": "42171f516469b99625dd614864595f2ac207dfc2a42a45dc3e96790f63519789"
+        },
+        {
+          "path": "scripts/item-roll-helpers.js",
+          "sha256": "bb3a092c5856574cfba3035d06f6866243591b802a42ff2c04f37279d316b197"
+        },
+        {
+          "path": "LICENSE.txt",
+          "sha256": "2819c0efae7588fdc1d74d6eae4390c447465b1b53a81c5c3b2f629ad5e3e8c9"
+        }
+      ],
+      "requestedRef": "v2.0.5",
+      "license": "MIT software; compendium content and product assets excluded",
+      "path": "Archive/References/castles-and-crusades-2.0.5",
+      "commit": "5a45943c1bef4be467073b0f083f52f2c8aac1e2",
+      "role": "historical-system-2.0.5"
+    }
+  ],
+  "systemRelease": {
+    "version": "2.0.6",
+    "localManifest": "References/provenance/castles-and-crusades-2.0.6.system.json",
+    "sha256": "b18f133967229501d5e84b1377c8d4729702bc3ba726de43a1fab2c548586100",
+    "manifestUrl": "https://gitlab.com/troll-lord/foundry-vtt/ruleset/castles-and-crusades/-/releases/v2.0.6/downloads/system.json",
+    "packageUrl": "https://gitlab.com/troll-lord/foundry-vtt/ruleset/castles-and-crusades/-/releases/v2.0.6/downloads/castles-and-crusades-v2.0.6.zip",
+    "packageSha256": "9139f8c487d868ae3ec54737b9fc2a929bc017725905d10a0b3ed1edfcd2a813",
+    "tagObject": "10e19a85c5e221bb15a175068e7177dbc01dbdc9",
+    "commit": "2f41879974cb483f2119da6d66439f5350dc5748",
+    "acquiredOn": "2026-10-21"
+  }
+}
