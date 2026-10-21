@@ -1,10 +1,14 @@
 # Reforged implementation handoff — 2026-10-21
 
-## Publication authorization — 2026-10-21
+## Current checkpoint — beta published 2026-10-21
 
-The maintainer explicitly requested creating the public DT357 repository, committing/pushing the project and publishing `v0.1.1-beta.1` as a GitHub prerelease using prepared assets/notes. The public repository has been created, authenticated as DT357. [PUBLICATION.md](../Docs/PUBLICATION.md) is the current work record; earlier preparation-only restrictions below are superseded for this publication. Preserve the exact beta ZIP, Core issue disclosures and upstream history. Source/tag/release/CI/public-installation results follow publication; stable promotion, marketplace submission and live deployment remain outside scope.
+The maintainer-authorized [public repository](https://github.com/DT357/token-action-hud-cnc-reforged) and [GitHub prerelease](https://github.com/DT357/token-action-hud-cnc-reforged/releases/tag/v0.1.1-beta.1) are published. Annotated tag `v0.1.1-beta.1` pins source `bfde1cca87899bf785068209facb3e3a48e55898`; `main` tracks `origin/main`, with follow-up documentation committed separately. Original upstream history is retained. Earlier preparation-only restrictions below are superseded for this publication.
 
-## Current checkpoint — beta 0.1.1-beta.1 prepared locally
+All five public assets/notes match the exact prepared hashes, including ZIP `96a58ef0ef6eb0b711727a4768aa4ac17acd9dd4c1b79a524c755a7e8cfbd8a5`. Unauthenticated downloads and all 11 ZIP hashes pass. Tagged-source hosted Node 22 CI passed. The downloaded ZIP passed four focused installed v14 scenarios with concurrent GM/owner/non-owner clients, zero browser errors and no failed resources. Both isolated servers/listeners are stopped, prefixes `null`. [PUBLICATION.md](../Docs/PUBLICATION.md) records source/tag/CI/download/install evidence and the usable [beta manifest](https://github.com/DT357/token-action-hud-cnc-reforged/releases/download/v0.1.1-beta.1/module.json).
+
+TAH-01/TAH-02 and stable P6/P7 acceptance remain open. Finish/cancel pending dialogs, reload the affected client and reselect for temporary recovery. No dependency patch, stable/latest promotion, marketplace submission, live deployment, or new unreachable code is included. Preserve tagged bytes, pinned references, prior reports and archived cleanup candidates.
+
+## Previous checkpoint — beta 0.1.1-beta.1 prepared locally
 
 The maintainer explicitly requested a beta documenting Core 2.1.2 issues, reload guidance and exact tested versions. **The local beta is prepared; nothing is published.** Read [BETA-RELEASE.md](../Docs/BETA-RELEASE.md) and packaged [RELEASE-NOTES.md](../RELEASE-NOTES.md). This limited beta-readiness decision does not close stable P6/P7, claim verified compatibility or fix either Core defect.
 

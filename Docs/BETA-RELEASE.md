@@ -1,6 +1,6 @@
 # Beta release preparation — 0.1.1-beta.1
 
-Publication update — 2026-10-21: the maintainer subsequently authorized public DT357 repository creation, source commit/push and the beta GitHub prerelease. [PUBLICATION.md](PUBLICATION.md) is the current publication/verification record. The preparation-only status below is retained as the pre-publication checkpoint; stable acceptance and Core failures remain open.
+Publication update — 2026-10-21: the maintainer subsequently authorized public DT357 repository creation, source commit/push and the beta GitHub prerelease. [v0.1.1-beta.1 is published](https://github.com/DT357/token-action-hud-cnc-reforged/releases/tag/v0.1.1-beta.1) with the exact prepared assets and notes. [PUBLICATION.md](PUBLICATION.md) is the current verification record. The preparation-only status below is retained as the pre-publication checkpoint; stable acceptance and Core failures remain open.
 
 Date: **2026-10-21**. Status: beta prepared locally; **nothing published**. The maintainer explicitly requested a beta documenting the known Core 2.1.2 issues, reload workaround and exact tested versions. This authorizes the beta preparation with those disclosed limitations. It does not close the stable P6/P7 gates or authorize commits, repository creation, GitHub publication or live deployment.
 

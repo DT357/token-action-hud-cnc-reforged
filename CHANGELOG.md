@@ -1,5 +1,11 @@
 # Change Log
 
+## Beta publication - 2026-10-21
+- Create the public DT357 repository, preserve upstream history, and commit/push the project under the maintainer's explicit publication request.
+- Publish annotated tag `v0.1.1-beta.1` at `bfde1cca87899bf785068209facb3e3a48e55898` as a GitHub prerelease with the five exact prepared assets and release notes. Hosted Node 22 CI passes for this source.
+- Verify unauthenticated public downloads against prepared hashes and all 11 ZIP entries; install the downloaded ZIP in isolated Foundry 14.368 and pass four focused GM/player startup, mode, native-sheet and permission-revocation scenarios.
+- Update publication/installation records while retaining the tagged package bytes, known Core 2.1.2 issues and open stable acceptance. No dependency patch, stable promotion, marketplace submission or live deployment is included.
+
 ## [0.1.1-beta.1] - 2026-10-21
 - Prepare the maintainer-authorized beta with packaged release notes documenting exact tested versions, Core 2.1.2 TAH-01/TAH-02 and temporary client reload recovery. Full stable acceptance and verified compatibility remain open.
 - Use a Foundry-tested beta version newer than dev.6 and explicit beta-tag manifest/download URLs; stage reviewable assets and checksums without publication.

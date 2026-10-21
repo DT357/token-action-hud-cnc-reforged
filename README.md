@@ -1,10 +1,12 @@
 # Token Action HUD C&C Reforged
 
-Development fork of [FistanRaist's Token Action HUD Castles & Crusades](https://github.com/FistanRaist/fvtt-token-action-hud-castles-and-crusades), maintained for the intended `DT357/token-action-hud-cnc-reforged` repository.
+Fork of [FistanRaist's Token Action HUD Castles & Crusades](https://github.com/FistanRaist/fvtt-token-action-hud-castles-and-crusades), maintained at [DT357/token-action-hud-cnc-reforged](https://github.com/DT357/token-action-hud-cnc-reforged).
 
-**Status: beta 0.1.1-beta.1 prepared locally; known Core 2.1.2 issues remain.** The HUD registers with Core API 2.1 and delegates weapon/Item workflows to C&C 2.0.6. SIEGE, spell damage, monster, and unit actions use a small adapter around system helpers. Full stable acceptance remains open and the manifest makes no verified Foundry compatibility claim.
+**Status: [beta 0.1.1-beta.1 published](https://github.com/DT357/token-action-hud-cnc-reforged/releases/tag/v0.1.1-beta.1); known Core 2.1.2 issues remain.** The HUD registers with Core API 2.1 and delegates weapon/Item workflows to C&C 2.0.6. SIEGE, spell damage, monster, and unit actions use a small adapter around system helpers. Full stable acceptance remains open and the manifest makes no verified Foundry compatibility claim.
 
-Read the packaged [beta release notes](RELEASE-NOTES.md) for exact tested versions, installation and known limitations. Core 2.1.2 can lose its customization menu after full HUD close/reopen and can throw resize errors during concurrent refresh on v14. Finish/cancel open dialogs, reload the affected client and reselect the token to recover; reload restores the menu in tested clients and is temporary layout-recovery guidance, not a permanent fix. [Beta preparation](Docs/BETA-RELEASE.md) records the maintainer-authorized scope, exact artifact tests and assets. Nothing has been published.
+Read the packaged [beta release notes](RELEASE-NOTES.md) for exact tested versions, installation and known limitations. Core 2.1.2 can lose its customization menu after full HUD close/reopen and can throw resize errors during concurrent refresh on v14. Finish/cancel open dialogs, reload the affected client and reselect the token to recover; reload restores the menu in tested clients and is temporary layout-recovery guidance, not a permanent fix. [Beta preparation](Docs/BETA-RELEASE.md) records the exact artifact tests; [publication verification](Docs/PUBLICATION.md) records the public release, CI and download checks.
+
+Install through Foundry's **Add-on Modules → Install Module → Manifest URL** using the [beta manifest](https://github.com/DT357/token-action-hud-cnc-reforged/releases/download/v0.1.1-beta.1/module.json). Enable Token Action HUD Core and socketlib with Reforged in a C&C 2.0.6 world. This URL pins beta.1; it is not an automatically advancing beta channel.
 
 Real tests use Foundry **13.351 / Node 22.23.2** and **14.368 / Node 24.15.0**, C&C **2.0.6**, Core **2.1.2**, socketlib **1.1.3**, and Edge **155.0.4283.62**, with concurrent GM/owner/non-owner clients on default/prefixed routes. See [current coverage](Docs/RUNTIME-COVERAGE.md), [the C&C 2.0.6 assessment](Docs/CNC-2.0.6-ACCEPTANCE.md) and [upstream errors](Docs/UPSTREAM-ERRORS.md) for historical failures and remaining stable gates. External review is optional.
 
@@ -27,7 +29,7 @@ Local Git configuration preserves upstream history at `ddf1193c3716fb4ed97e9a1e6
 - `upstream`: `https://github.com/FistanRaist/fvtt-token-action-hud-castles-and-crusades.git`.
 - `main` is the publication branch; `upstream` remains the original history/reference remote.
 
-The maintainer authorized public repository creation, source commit/push and the `v0.1.1-beta.1` GitHub prerelease on 2026-10-21. The public repository has been created; source/release publication verification is recorded in [the publication record](Docs/PUBLICATION.md). This does not authorize a stable promotion, marketplace submission or live Foundry deployment.
+The maintainer-authorized public repository, source commit/push and `v0.1.1-beta.1` GitHub prerelease were published on 2026-10-21. The tagged source is `bfde1cca87899bf785068209facb3e3a48e55898`; subsequent documentation updates stay on `main`. Verification is recorded in [the publication record](Docs/PUBLICATION.md). No stable promotion, marketplace submission or live Foundry deployment was performed.
 
 ## Development baseline
 
@@ -37,7 +39,7 @@ The maintainer authorized public repository creation, source commit/push and the
 | Castles & Crusades | 2.0.6 | Published package/source pinned; prior 2.0.5 preserved; no local system patch |
 | Token Action HUD Core | 2.1.2 / API family 2.1 | Registration/extender tests pass; close/reopen customization failure remains |
 | socketlib | v1.1.3 in disposable installations | Owner request → active GM damage workflow exercised on both builds |
-| Node.js | 22+ | Active checks pass on 22.23.2 and 24.15.0; hosted CI has not run |
+| Node.js | 22+ | Active checks pass on 22.23.2 and 24.15.0; hosted Node 22 CI passed for the tagged source |
 
 The system relationship selects 2.0.6 exactly to keep development tied to reviewed source and exclude the known 2.0.5 authorization defect. Widen it only after reviewing and testing another release.
 
