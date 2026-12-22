@@ -1,5 +1,9 @@
 # Token Action HUD C&C Reforged: implementation plan
 
+## 2026-12-22 — C&C 2.1.1 compatibility
+
+The GitHub prerelease is 0.1.1-beta.2 for exactly 2.1.1. Retain the three product defaults below. The description action now explicitly selects description-only mode. Both server builds passed the functional checks with three clients, including stale requests, CK privacy and menu recovery. See [validation](VALIDATION.md) for results. Stable sign-off remains open. Earlier phase records below describe their original versions.
+
 Date: 2026-10-04; progress update: 2026-10-21. P0–P5 implementation is present in **0.1.1-beta.1**, retaining dev.6 workflow behavior. The maintainer requested preparation of a beta with known Core 2.1.2 limitations, reload guidance and exact tested versions; see [beta preparation](BETA-RELEASE.md). This is a narrower beta-readiness decision; P6 Core failures and stable P7 sign-off remain open. C&C stays at **2.0.6**; [its assessment](CNC-2.0.6-ACCEPTANCE.md) retains the dev.6 evidence. [HUD readiness](HUD-READINESS.md), [the design](DESIGN.md), [compatibility](COMPATIBILITY.md) and [current coverage](RUNTIME-COVERAGE.md) record implemented behavior and stable gates. External review is optional.
 
 Confirmed product defaults — 2026-10-05: no standalone HUD weapon-damage button; manual spell preparation with unprepared spells visible; multiple-token actions limited to initiative and token utilities. These are implemented requirements; do not reopen them without new direction.

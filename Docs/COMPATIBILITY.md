@@ -1,5 +1,9 @@
 # Compatibility investigation — 2026-10-04
 
+## 2026-12-22 — active compatibility target
+
+0.1.1-beta.2 targets C&C **2.1.1** exactly, with Core API **2.1**. The [validation record](VALIDATION.md) covers the unmodified published system ZIP, Foundry 13.351 and 14.371. The [design update](DESIGN.md) lists changed workflow contracts. The pinned 2.0.6 checkout and earlier results below remain historical. No verified compatibility field has been added.
+
 Current beta — **0.1.1-beta.1** retains dev.6 workflows and the exact C&C 2.0.6 / Core 2.1.2 basis below. The maintainer authorizes [beta preparation](BETA-RELEASE.md) with packaged known-issue/reload/version documentation; this is not stable P6/P7 acceptance or verified compatibility. Earlier investigation/results remain dated history.
 
 Current baseline — 2026-10-21: the maintainer requested published **C&C 2.0.6**, commit `2f41879974cb483f2119da6d66439f5350dc5748`, for continued testing. Reforged **0.1.0-dev.6** delegates the same public API; the new system revalidates native weapon authorization and fixes relative stylesheet assets. [C&C 2.0.6 acceptance](CNC-2.0.6-ACCEPTANCE.md) records source changes, exact packaged runtime tests and remaining Core gates. The original 2.0.5 investigation below is retained as history; its checkout is now `Archive/References/castles-and-crusades-2.0.5`. Mandatory Claude/CLI review has been removed; older review requirements are superseded. No verified compatibility is claimed.

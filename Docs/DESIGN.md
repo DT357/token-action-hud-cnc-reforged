@@ -1,5 +1,14 @@
 # Token Action HUD C&C Reforged: refactor design
 
+## 2026-12-22 — workflow changes for 0.1.1-beta.2
+
+These C&C 2.1.1 contracts supersede the corresponding 2.0.6 implementation notes below.
+
+- Use the exported SIEGE builder with prepared encumbrance before and after prompting. Supply the whole preview and bonus rows. Recheck the captured actor and token, forward the entire confirmed check to the system card, and route private player requests through `askKeeper`. A failed CK request stops with a warning. The sheet offers an optional raw fallback.
+- Resolve weapon fallback through `equipment-rules.js`. Group spells by `system.spell.spelllevel` first. Use `requestSpellCast(item, { descriptionOnly: true })` for the primary button. Use `actor.sheet.requestDamageRoll` for damage, including Ctrl, caster level overrides and stale formula checks. Missing capabilities expose sheet shortcuts.
+- Prompt formula Items from their system request, validate ownership, token, type, formula and default visibility again, then pass the chosen options to the current Item. Direct quick and description-only non-spell requests stay native.
+- For Core 2.1.2 only, a full HUD close arms a public group menu hook. On replacement containers, use Foundry’s ContextMenu with Core’s entries and the generation-specific callback convention. Check the current root, unlocked state and customization setting at open time. No private Core state is modified.
+
 Date: 2026-10-04; implementation update: 2026-10-21. Status: P0–P5 implementation retained in **0.1.1-beta.1**. The maintainer authorized [beta preparation](BETA-RELEASE.md) with disclosed Core 2.1.2 issues and reload guidance; stable P6/P7 acceptance remains open. [HUD readiness](HUD-READINESS.md), [C&C 2.0.6 acceptance](CNC-2.0.6-ACCEPTANCE.md) and [runtime coverage](RUNTIME-COVERAGE.md) retain source and real-client evidence. External review is optional. This document defines the intended behavior and integration contracts.
 
 Decision update: on 2026-10-05, the maintainer accepted the three product defaults below. The development implementation follows them.

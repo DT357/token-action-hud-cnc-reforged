@@ -28,6 +28,7 @@ test("weapon actions reflect system modes and have distinct identities", async (
 
 test("unprepared spells stay visible with separate description/damage actions and zero badge", async () => {
   const actor = actorFixture();
+  actor.sheet.requestDamageRoll = async () => {};
   itemFixture(actor, { type: "spell", system: {
     spellLevel: { value: 1 }, prepared: { value: 0 }, spelldmg: { value: "1d6 + @lvl" },
   } });
@@ -139,4 +140,32 @@ test("Core token utilities require a controlled token and preserve inherited exc
   for (const id of ["toggleCombat", "toggleVisibility"]) assert.equal(handler.isGenericActionExcluded(id), false);
   handler.hudManager = { tokens: [candidate] };
   assert.equal(handler.isGenericActionExcluded("toggleCombat"), false);
+});
+
+test("canonical spell levels including zero take precedence over legacy values", async () => {
+  for (const [spelllevel, group] of [[3, "level3"], [0, "cantrips"]]) {
+    const actor = actorFixture();
+    actor.sheet.requestDamageRoll = async () => {};
+    itemFixture(actor, { type: "spell", system: {
+      spell: { spelllevel }, spellLevel: { value: spelllevel ? 0 : 3 }, spelldmg: { value: "1d4" },
+    } });
+    const actions = await actionsFor(actor, { groupIds: [group] });
+    assert.deepEqual(actions.map((action) => action.system.kind), ["item", "spellDamage"]);
+  }
+});
+
+test("alternate sheets without damage requests offer an Item shortcut", async () => {
+  const actor = actorFixture();
+  itemFixture(actor, { type: "spell", system: { spelldmg: { value: "1d4" } } });
+  const actions = await actionsFor(actor, { groupIds: ["cantrips"] });
+  assert.deepEqual(actions.map((action) => action.system.kind), ["item", "openItem"]);
+});
+
+test("missing description helper offers the sheet without falling back to casting", async () => {
+  const actor = actorFixture();
+  itemFixture(actor, { type: "spell" });
+  const workflows = actionWorkflows();
+  workflows.capabilities.spellDescription = false;
+  const actions = await actionsFor(actor, { workflows, groupIds: ["cantrips"] });
+  assert.deepEqual(actions.map((action) => action.system.kind), ["openItem"]);
 });

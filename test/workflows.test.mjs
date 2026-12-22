@@ -18,8 +18,18 @@ async function setup({ type = "character", dialog = { situationalModifier: 3, ro
     appendRollFormulaModifier: (formula, modifier) => `${formula}${modifier ? ` + ${modifier}` : ""}`,
     promptRollWorkflowOptions: async (request) => { requests.push(request); return dialog; },
     createSiegeCheckChatCard: async (card) => { cards.push(card); },
-    createDamageChatCard: async () => {},
-    postTargetedDamageCards: async (card) => { cards.push(card); },
+    requestSpellCast: async (item, options) => cards.push({ item, options }),
+    askKeeper: () => true,
+    preparedCharacterEncumbrance: (system, items, options) => ({ enabled: options.enabled }),
+    siegeBonusRows: () => [{ label: "General", value: "+2" }],
+    buildSiegeCheck: ({ system, abilityKey, encumbrance, challengeBase, options = {} }) => {
+      const ability = system.abilities[abilityKey];
+      const level = options.customLevel ?? system.level.value;
+      const parts = ["1d20", ability.bonus, level, options.situationalModifier || undefined].filter((n) => n !== undefined);
+      return { isPrime: ability.ccprimary, challengeBase, challengeLevel: 0, challengeModifier: 0,
+        abilityBonus: ability.bonus, levelContribution: level, automaticFailure: encumbrance.enabled,
+        formula: parts.join(" + "), ...options };
+    },
     getRollToMessageOptions: (mode) => ({ messageMode: { gmroll: "gm", publicroll: "public", blindroll: "blind" }[mode] }),
     buildMonsterHitPointFormula: () => ({ ok: true, formula: "2d8 + 1" }),
   };
@@ -31,6 +41,7 @@ async function setup({ type = "character", dialog = { situationalModifier: 3, ro
   };
   fixture.runtime.ChatMessage = { getSpeaker: ({ actor }) => ({ actor: actor.uuid }) };
   const adapter = await loadCncWorkflows({ runtime: fixture.runtime, importModule: async () => helpers });
+  actor.sheet.requestDamageRoll = async () => dialog;
   const context = { actor, skipDialog: false, revalidate: async () => ({ actor, item: context.item }) };
   return { ...fixture, actor, context, adapter, requests, messages, rolls, cards, helpers,
     execute: (payload) => adapter.execute({ actorUuid: actor.uuid, ...payload }, context),
@@ -86,35 +97,48 @@ test("cancelled/closed bridge dialogs create no roll, card, or document write", 
   }
 });
 
-test("untargeted spell damage supplies actor data, escapes flavor, and leaves preparation alone", async () => {
-  const fixture = await setup();
-  fixture.context.item = itemFixture(fixture.actor, { type: "spell", system: {
-    spelldmg: { value: "1d6 + @lvl" }, prepared: { value: 0 },
-  } });
-  fixture.context.item.name = "<img src=x>";
-  await fixture.execute({ kind: "spellDamage" });
-  assert.equal(fixture.rolls[0].formula, "1d6 + @lvl + 3");
-  assert.equal(fixture.rolls[0].rollData.lvl, 2);
-  assert.deepEqual(fixture.messages[0].options, { messageMode: "gm" });
-  assert.match(fixture.messages[0].chatData.flavor, /&lt;img src=x&gt;/);
-  assert.equal(fixture.context.item.system.prepared.value, 0);
+test("spell damage delegates exactly once, leaving targets, caster level and authorization to the sheet", async () => {
+  for (const skipDialog of [false, true]) {
+    const fixture = await setup();
+    fixture.context.skipDialog = skipDialog;
+    const spell = fixture.context.item = itemFixture(fixture.actor, { type: "spell", system: {
+      spelldmg: { value: "1d6 + @level.value" }, prepared: { value: 1 },
+    } });
+    const calls = [];
+    fixture.actor.sheet.requestDamageRoll = async (...args) => { calls.push(args); };
+    await fixture.execute({ kind: "spellDamage" });
+    assert.deepEqual(calls, [[spell, { skipDialog }]]);
+    assert.equal(spell.system.prepared.value, 1);
+    assert.equal(fixture.requests.length + fixture.rolls.length + fixture.messages.length + fixture.cards.length, 0);
+  }
 });
 
-test("targeted spell damage delegates system card creation using targets at confirmation", async () => {
-  const fixture = await setup();
-  fixture.context.item = itemFixture(fixture.actor, { type: "spell", system: { spelldmg: { value: "1d6" } } });
-  const target = { name: "Target" };
-  fixture.helpers.promptRollWorkflowOptions = async (request) => {
-    fixture.runtime.game.user.targets.add(target);
-    return { situationalModifier: 0, rollMode: "blindroll" };
-  };
-  // The imported helper reference is captured at initialization; replace it in the adapter's reviewed helper table.
-  fixture.adapter.helpers.promptRollWorkflowOptions = fixture.helpers.promptRollWorkflowOptions;
-  await fixture.execute({ kind: "spellDamage" });
-  assert.deepEqual(fixture.cards[0].targetedTokens, [target]);
-  assert.equal(fixture.cards[0].createDamageCard, fixture.helpers.createDamageChatCard);
-  assert.equal(fixture.cards[0].rollMode, "blindroll");
-  assert.equal(fixture.rolls.length + fixture.messages.length, 0);
+test("hidden SIEGE sends a player request to the CK without a local roll", async () => {
+  for (const sent of [true, false]) {
+    const fixture = await setup({ dialog: { hiddenChallenge: true, rollMode: "blindroll" } });
+    const calls = [];
+    fixture.adapter.helpers.askKeeper = (...args) => { calls.push(args); return sent; };
+    await fixture.execute({ kind: "siege", key: "str" });
+    assert.deepEqual(calls, [[fixture.actor, "str", false, "blindroll"]]);
+    assert.equal(fixture.rolls.length + fixture.messages.length + fixture.cards.length, 0);
+    assert.equal(fixture.notifications.length, sent ? 0 : 1);
+  }
+});
+
+test("SIEGE provides a full preview and forwards confirmed level, burden and privacy to the result card", async () => {
+  const fixture = await setup({ dialog: { hiddenChallenge: true, levelMode: "custom", customLevel: 4, situationalModifier: 1 } });
+  fixture.runtime.game.user.isGM = true;
+  fixture.runtime.game.settings.get = (_, key) => key === "enableEncumbrance" ? true : undefined;
+  await fixture.execute({ kind: "siege", key: "str" });
+  assert.equal(fixture.requests[0].siege.levelContribution, 2);
+  assert.equal(fixture.requests[0].bonusRows[0].value, "+2");
+  const [card] = fixture.cards;
+  assert.equal(card.hidden, true);
+  assert.equal(card.levelContribution, 4);
+  assert.equal(card.automaticFailure, true);
+  assert.equal(card.abilityBonus, 2);
+  assert.equal(card.situationalModifier, 1);
+  assert.equal(card.roll.formula, "1d20 + 2 + 4 + 1");
 });
 
 test("bridges revalidate permission after prompting before evaluating or posting", async () => {
@@ -166,13 +190,13 @@ test("all six SIEGE abilities use fresh prime/secondary settings and Ctrl defaul
   assert.equal(fixture.requests.length, 0);
 });
 
-test("bridge revalidation rejects removed abilities and emptied spell damage before rolling", async () => {
+test("removed abilities and empty spell damage are rejected before rolling", async () => {
   for (const payload of [{ kind: "siege", key: "str" }, { kind: "spellDamage" }]) {
     const fixture = await setup();
     fixture.context.item = itemFixture(fixture.actor, { type: "spell", system: { spelldmg: { value: "1d6" } } });
+    fixture.context.item.system.spelldmg.value = "";
     fixture.context.revalidate = async () => {
       delete fixture.actor.system.abilities.str;
-      fixture.context.item.system.spelldmg.value = "";
       return fixture.context;
     };
     await assert.rejects(fixture.execute(payload), /unavailable/i);
@@ -199,4 +223,75 @@ test("monster saves handle negative and missing Hit Dice without document update
     assert.equal(fixture.rolls[0].formula, "1d20");
     assert.match(fixture.messages[0].chatData.flavor, /&lt;save text&gt;/);
   }
+});
+
+function promptedItem(fixture, type = "feature") {
+  const item = itemFixture(fixture.actor, { type });
+  item.getRollWorkflowRequest = () => ({
+    title: item.name, formula: "1d20 + 3", defaultRollMode: "blindroll", skipDialog: false,
+  });
+  item.roll = async (options) => { fixture.rolls.push({ item, options }); };
+  fixture.context.item = item;
+  return item;
+}
+
+test("pending Feature and Item rolls stop if the player loses ownership before confirmation", async () => {
+  for (const type of ["feature", "item"]) {
+    const fixture = await setup();
+    const item = promptedItem(fixture, type);
+    fixture.adapter.helpers.promptRollWorkflowOptions = async () => {
+      fixture.actor.isOwner = false;
+      return { situationalModifier: 3, rollMode: "blindroll" };
+    };
+    await assert.rejects(fixture.execute({ kind: "item" }), /permission/i);
+    assert.equal(fixture.rolls.length + item.requests.length, 0);
+  }
+});
+
+test("prompted Features preserve the blind default and send the selected options once to the fresh Item", async () => {
+  const dialog = { situationalModifier: -2, rollMode: "gmroll" };
+  const fixture = await setup({ dialog });
+  const item = promptedItem(fixture);
+  const fresh = { ...item, roll: async (options) => { fixture.rolls.push({ item: fresh, options }); } };
+  fixture.context.revalidate = async () => ({ actor: fixture.actor, item: fresh });
+  await fixture.execute({ kind: "item" });
+  assert.deepEqual(fixture.requests, [item.getRollWorkflowRequest()]);
+  assert.equal(item.requests.length, 0);
+  assert.equal(fixture.rolls.length, 1);
+  assert.equal(fixture.rolls[0].item, fresh);
+  assert.deepEqual(fixture.rolls[0].options, dialog);
+});
+
+test("changed formula or visibility invalidates the pending Feature", async () => {
+  for (const change of [{ formula: "1d6" }, { defaultRollMode: "publicroll" }]) {
+    const fixture = await setup();
+    const item = promptedItem(fixture);
+    const request = item.getRollWorkflowRequest();
+    fixture.context.revalidate = async () => {
+      item.getRollWorkflowRequest = () => ({ ...request, ...change });
+      return { actor: fixture.actor, item };
+    };
+    await assert.rejects(fixture.execute({ kind: "item" }), /stale/i);
+    assert.equal(fixture.rolls.length + item.requests.length, 0);
+  }
+});
+
+test("canceling an Item generates no roll and spell descriptions never cast", async () => {
+  const fixture = await setup({ dialog: null });
+  const item = promptedItem(fixture);
+  await fixture.execute({ kind: "item" });
+  assert.equal(fixture.requests.length, 1);
+  assert.equal(fixture.rolls.length + item.requests.length, 0);
+  const spell = promptedItem(fixture, "spell");
+  spell.getRollWorkflowRequest = () => ({ formula: "", skipDialog: true });
+  await fixture.execute({ kind: "item" });
+  fixture.context.skipDialog = true;
+  await fixture.execute({ kind: "item" });
+  assert.deepEqual(spell.requests, []);
+  assert.equal(fixture.cards.length, 2);
+  for (const card of fixture.cards) {
+    assert.equal(card.item, spell);
+    assert.deepEqual(card.options, { descriptionOnly: true });
+  }
+  assert.equal(fixture.requests.length, 1);
 });

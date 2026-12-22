@@ -22,9 +22,10 @@ test("the beta package includes release notes with tested versions, Core defects
   const validated = validator.validatePackage();
   assert.ok(validated.runtimeFiles.includes("RELEASE-NOTES.md"));
   const notes = readFileSync(new URL("../RELEASE-NOTES.md", import.meta.url), "utf8");
-  for (const detail of ["0.1.1-beta.1", "2.0.6", "2.1.2", "1.1.3", "13.351", "14.368", "TAH-01", "TAH-02"]) {
+  for (const detail of [validated.manifest.version, "2.1.1", "2.1.2", "1.1.3", "13.351", "14.371", "TAH-01", "TAH-02"]) {
     assert.ok(notes.includes(detail), `Missing beta release detail: ${detail}`);
   }
+  assert.match(notes, /neither action spends a preparation/i);
   assert.match(notes, /reload/i);
   assert.match(notes, /not.*(?:fixed|permanent).*fix|not a fix/i);
 });

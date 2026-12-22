@@ -1,4 +1,10 @@
-# Reforged implementation handoff — 2026-10-21
+# Reforged implementation handoff — 2026-12-22
+
+## Current checkpoint — 2026-12-22
+
+Prerelease 0.1.1-beta.2 targets C&C 2.1.1 exactly. See the [validation record](../Docs/VALIDATION.md) and [release notes](../Docs/RELEASE-0.1.1-beta.2.md). Use the versioned ZIP in `dist/beta/0.1.1-beta.2/`. SHA-256 `06d987182be023ebaced9f8781fa7274613121f15254805795e8240b32be2ddd`. The beta.1 assets, reference pins and live installations remain unchanged.
+
+Each core passed 44 broad and 19 focused functional checks. TAH-01 group Edit now opens after a full close through a version-scoped public hook. Core 2.1.2 still throws TAH-02 on concurrent refresh and hover. The 13.351 and 14.371 stress tests recorded eight and three errors respectively in the default layout and zero in Foundry VTT Dark Docked Left. A direct C&C Feature prompt can outlive ownership. The HUD protects its own pending requests. Keep stable sign-off open and preserve the prior drafts and evidence.
 
 ## Current checkpoint — beta published 2026-10-21
 

@@ -1,5 +1,19 @@
 # Scaffold validation — 2026-10-04
 
+## 2026-12-22 — Reforged 0.1.1-beta.2 for C&C 2.1.1
+
+Prerelease based on `87393cd5`. The [current release notes](RELEASE-0.1.1-beta.2.md) include the Core workaround discovered after packaging. Stable acceptance remains open. The earlier published 0.1.1-beta.1 remains unchanged. Exact ZIP and inventory are in `dist/beta/0.1.1-beta.2/`. All 11 allowlisted files match the source and each final installation.
+
+- HUD ZIP SHA-256 `06d987182be023ebaced9f8781fa7274613121f15254805795e8240b32be2ddd`
+- C&C 2.1.1 published ZIP at `7968cbf1` with SHA-256 `77c00aad1bf9cc76b6a3b4b2168053722e19276bfd836048075e5ff53480751d`
+- Published Core 2.1.2 at `ec6457e9` and socketlib 1.1.3
+- 66 active checks passed on Node 22.24.0 and 24.24.0. Five reference checkouts verified, 13 pinned checks and eight legacy reproductions passed. Two pinned tests isolate 2.0.6 card helpers that predate the new workflow. Twelve supplemental checks exercised published 2.1.1 helpers and Item methods with modeled clients.
+- Portable Foundry 13.351 on port 31351 and 14.371 on port 31468. Playwright 1.62.1 and dedicated headless Chromium 151.0.7922.34 clients for CK, owner and observer. Each server used a fresh synthetic world. Both default-route broad suites passed 44/44, and both `cnc-acceptance` prefix runs passed 19/19 focused functional checks. Module activation, full SIEGE options, CK privacy and requests, effects, DEX failure, spell levels, description-only preparation, caster overrides, stale damage, blind defaults, owner revocation, reopened Edit forms and saved layouts passed.
+- TAH-02 is still open in Core. Each additional stress exercise used 80 updates and 40 three-group hover cycles. The default layout logged eight uncaught Core width errors on v13 and three on v14. Foundry VTT Dark Docked Left logged zero on both. Neither final broad run recorded a resize error. One earlier v13 broad run also logged this error. The packaged note records the earlier 14.368 observation. Current evidence extends it to both builds. No private Core patches or forced user settings. Direct C&C Item requests can still post a pending Feature after revocation. Reforged rechecks before committing the roll.
+- Earlier reports were retained. Harness corrections scoped selectors to HUD actions, waited for the CK breakdown to close and for Core to finish rebuilding actions for the selected token. All 44 broad scenarios were retained and updated for 2.1.1. No failed HTTP resources or other unexpected client errors appeared in the selected reports.
+
+Local evidence is under `.runtime-tests\token-action-hud-cnc-reforged\fix211-work`. See `REPORT.md`, `verification.json`, `final02/v13`, `final01/v14`, and `focus02/v13` and `focus02/v14` for detailed outcomes and shutdown checks.
+
 Current implementation evidence and policy are in the latest dated entries below. The authorized beta is now public; [PUBLICATION.md](PUBLICATION.md) records tagged-source hosted CI, public asset hashes and installed public-ZIP checks. On 2026-10-21 the maintainer removed mandatory Claude/CLI review and requested a separate upstream-error handoff. Earlier review prerequisites and scaffold/design/dev.1 records are historical; they do not reinstate that removed gate or describe current acceptance.
 
 Environment: Windows PowerShell host, Node 24.15.0, npm 11.12.1, Git 2.53.0.windows.2. CI targets Node 22 on Ubuntu; that CI environment has not been executed in this local session.

@@ -24,9 +24,9 @@ const determineLegacyWeaponAttackType = vm.runInNewContext(`(${legacySource.repl
 async function setup(overrides = {}) {
   const fixture = createRuntime();
   const helpers = { ...rollHelpers, determineLegacyWeaponAttackType, getRollToMessageOptions,
-    buildMonsterHitPointFormula, postTargetedDamageCards,
+    buildMonsterHitPointFormula,
     promptRollWorkflowOptions: async () => ({ rollMode: "gmroll", situationalModifier: -2 }),
-    createSiegeCheckChatCard, createDamageChatCard: async () => {}, ...overrides,
+    ...overrides,
   };
   const workflows = await loadCncWorkflows({ runtime: fixture.runtime, importModule: async () => helpers });
   return { ...fixture, workflows };
@@ -69,28 +69,23 @@ test("actual visibility helper supplies the second toMessage argument for every 
   } finally { globalThis.game = previousGame; }
 });
 
-test("actual SIEGE card owns challenge outcome, template, attached roll, and blind recipients", async () => {
+// Historical helper contracts only. The pinned 2.0.6 checkout predates the 2.1.1
+// SIEGE builder and spell sheet workflow exercised by the real-client suite.
+test("pinned 2.0.6 SIEGE card owns challenge outcome, template, attached roll, and blind recipients", async () => {
   const previousGame = globalThis.game;
   const previousChat = globalThis.ChatMessage;
   try {
     globalThis.ChatMessage = { getWhisperRecipients: () => ["gm"] };
     const cards = [];
     const rendered = [];
-    const fixture = await setup({
-      promptRollWorkflowOptions: async () => ({ situationalModifier: -2, rollMode: "blindroll", challengeLevel: 3, challengeModifier: -1 }),
-      createSiegeCheckChatCard: (request) => createSiegeCheckChatCard({ ...request,
-        createChatMessage: async (chat) => cards.push(chat), getSpeaker: () => ({ actor: "fixture" }), localize: (key) => key,
-        renderTemplate: async (template, model) => { rendered.push({ template, model }); return "system-card"; },
-      }),
+    globalThis.game = createRuntime().runtime.game;
+    await createSiegeCheckChatCard({
+      actor: actorFixture(), abilityLabel: "STR", isPrime: true, challengeBase: 11,
+      challengeLevel: 3, challengeModifier: -1, rollMode: "blindroll",
+      roll: { formula: "1d20 + 2 + 2 - 2", total: 13, render: async () => "evaluated-roll" },
+      createChatMessage: async (chat) => cards.push(chat), getSpeaker: () => ({ actor: "fixture" }), localize: (key) => key,
+      renderTemplate: async (template, model) => { rendered.push({ template, model }); return "system-card"; },
     });
-    globalThis.game = fixture.runtime.game;
-    fixture.runtime.game.settings.get = (_namespace, key) => key === "primeSiegeChallengeBase" ? 11 : "publicroll";
-    fixture.runtime.Roll = class {
-      constructor(formula) { this.formula = formula; this.total = 13; }
-      async evaluate() { return this; }
-      async render() { return "evaluated-roll"; }
-    };
-    await fixture.workflows.execute({ kind: "siege", key: "str" }, { actor: actorFixture() });
     assert.equal(rendered[0].template, "systems/castles-and-crusades/templates/chat/siege-roll-result.html");
     assert.equal(rendered[0].model.challengeClass, 13);
     assert.equal(rendered[0].model.resultClass, "success");
@@ -100,16 +95,20 @@ test("actual SIEGE card owns challenge outcome, template, attached roll, and bli
   } finally { globalThis.game = previousGame; globalThis.ChatMessage = previousChat; }
 });
 
-test("actual targeted damage helper uses system card arguments and skips missing targets", async () => {
+test("pinned 2.0.6 targeted damage helper uses system card arguments and skips missing targets", async () => {
   const cards = [];
-  const fixture = await setup({ createDamageChatCard: async (card) => { cards.push(card); return "card"; } });
+  const fixture = createRuntime();
   const actor = actorFixture();
   const item = itemFixture(actor, { type: "spell", system: { spelldmg: { value: "1d6 + @lvl" } } });
   fixture.runtime.game.user.targets = new Set([
     { name: "Target", actor: actorFixture({ uuid: "Actor.target" }), document: { uuid: "Scene.s.Token.target" } },
     { name: "Missing", document: { uuid: "Scene.s.Token.deleted" } },
   ]);
-  await fixture.workflows.execute({ kind: "spellDamage" }, { actor, item });
+  await postTargetedDamageCards({
+    actor, item, formula: "1d6 + @lvl - 2", rollMode: "gmroll", targetedTokens: fixture.runtime.game.user.targets,
+    createDamageCard: async (card) => { cards.push(card); return "card"; },
+    notifyMissingTarget: fixture.runtime.ui.notifications.warn, targetFallback: "Target",
+  });
   assert.deepEqual(cards, [{ sourceActorUuid: actor.uuid, itemName: item.name, formula: "1d6 + @lvl - 2",
     isCritical: false, maximize: false, rollMode: "gmroll", targetName: "Target", targetUuid: "Scene.s.Token.target" }]);
   assert.equal(fixture.notifications.length, 1);

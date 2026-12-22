@@ -2,7 +2,7 @@
  * @file module.js
  * @description Token Action HUD C&C Reforged, based on the original integration.
  * @author FistanRaist
- * @version 0.1.1-beta.1
+ * @version 0.1.1-beta.2
  * @license MIT License - See LICENSE file for details
  * @module token-action-hud-cnc-reforged
  * @requires token-action-hud-core@2.1
@@ -55,6 +55,38 @@ import { loadCncWorkflows } from "./scripts/cnc-workflows.js";
 
 const registrations = new WeakMap();
 
+// TAH-01. Core 2.1.2 drops the group menu listener when the HUD root is replaced.
+function registerReopenedGroupMenu({ Hooks, game, foundry }) {
+  Hooks.once("closeTokenActionHud", (hud) => {
+    const menus = new WeakMap();
+    Hooks.on("tokenActionHudCoreGroupContextMenu", (items, manager) => {
+      if (hud !== game.tokenActionHud || manager.tokenActionHud !== hud) return;
+      const groups = hud.element?.querySelector('[data-part="groups"]');
+      if (!groups || !game.settings.get("token-action-hud-core", "enableCustomization")) return;
+      let menu = menus.get(groups);
+      if (!menu) {
+        const Menu = foundry.applications.ux.ContextMenu.implementation;
+        const selector = '.tah-unlocked :is([data-part="groupButton"], [data-part="listSubgroupTitle"])';
+        menu = new Menu(groups, selector, [], { fixed: true, jQuery: false });
+        menus.set(groups, menu);
+      }
+      menu.onOpen = () => {
+        if (hud !== game.tokenActionHud || !hud.element?.contains(groups) || !hud.isUnlocked
+            || !game.settings.get("token-action-hud-core", "enableCustomization")) {
+          menu.menuItems = [];
+          return;
+        }
+        menu.menuItems = game.release.generation === 13 ? items.map((item) => ({
+          ...item,
+          name: item.name ?? item.label,
+          condition: item.condition ?? item.visible,
+          callback: item.callback ?? ((target, event) => item.onClick(event, target)),
+        })) : items;
+      };
+    });
+  });
+}
+
 /** Core does not await hooks, so initialization failures are caught here. */
 export async function registerIntegration(coreModule, { runtime = globalThis, loadAdapter = loadCncWorkflows } = {}) {
   const module = runtime.game.modules.get(MODULE_ID);
@@ -70,6 +102,7 @@ export async function registerIntegration(coreModule, { runtime = globalThis, lo
         requiredCoreModuleVersion: CORE_API_FAMILY,
         SystemManager: createSystemManager(coreModule.api, workflows, runtime),
       };
+      if (coreModule.version === "2.1.2") registerReopenedGroupMenu(runtime);
       runtime.Hooks.callAll("tokenActionHudSystemReady", module);
       return module;
     } catch (error) {

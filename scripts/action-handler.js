@@ -63,7 +63,7 @@ export function createActionHandler(coreApi, workflows, runtime) {
             let group = item.type === "feature" ? "features" : "inventory";
             let badge;
             if (item.type === "spell") {
-              const level = Number(item.system.spellLevel?.value ?? 0);
+              const level = Number(item.system.spell?.spelllevel ?? item.system.spellLevel?.value ?? 0);
               if (!Number.isInteger(level) || level < 0 || level > 9) {
                 add("inventory", item.name, { ...payload, kind: "openItem" }, { item, primary: true, unavailable: true });
                 continue;
@@ -71,12 +71,13 @@ export function createActionHandler(coreApi, workflows, runtime) {
               group = level === 0 ? "cantrips" : `level${level}`;
               badge = item.system.prepared?.value ?? 0;
             } else if (!["feature", "item", "armor", "container"].includes(item.type)) continue;
-            const available = typeof item.requestRoll === "function";
+            const available = item.type === "spell" ? workflows.capabilities.spellDescription : typeof item.requestRoll === "function";
             add(group, item.name, { ...payload, kind: available ? "item" : "openItem" }, { item, primary: true, badge, unavailable: !available });
             if (item.type === "spell" && String(item.system.spelldmg?.value ?? "").trim()) {
+              const damageAvailable = typeof actor.sheet?.requestDamageRoll === "function";
               add(group, `${item.name} — ${localize(runtime, "TLGCC.Damage")}`, {
-                ...payload, kind: workflows.capabilities.spellDamage ? "spellDamage" : "openItem",
-              }, { item, unavailable: !workflows.capabilities.spellDamage });
+                ...payload, kind: damageAvailable ? "spellDamage" : "openItem",
+              }, { item, unavailable: !damageAvailable });
             }
           }
         }

@@ -32,7 +32,7 @@ export function tokenFixture(actor, id = "token-1", sceneId = "scene-1") {
 
 export function actionWorkflows() {
   return {
-    capabilities: { modes: true, siege: true, spellDamage: true, monsterSave: true, hitDice: true, unit: true },
+    capabilities: { modes: true, siege: true, spellDescription: true, monsterSave: true, hitDice: true, unit: true },
     weaponModes: (item) => item.testModes,
     hitDiceFormula: () => ({ ok: true, formula: "2d8" }),
   };

@@ -2,15 +2,11 @@
 
 Fork of [FistanRaist's Token Action HUD Castles & Crusades](https://github.com/FistanRaist/fvtt-token-action-hud-castles-and-crusades), maintained at [DT357/token-action-hud-cnc-reforged](https://github.com/DT357/token-action-hud-cnc-reforged).
 
-**Status: [beta 0.1.1-beta.1 published](https://github.com/DT357/token-action-hud-cnc-reforged/releases/tag/v0.1.1-beta.1); known Core 2.1.2 issues remain.** The HUD registers with Core API 2.1 and delegates weapon/Item workflows to C&C 2.0.6. SIEGE, spell damage, monster, and unit actions use a small adapter around system helpers. Full stable acceptance remains open and the manifest makes no verified Foundry compatibility claim.
+**[0.1.1-beta.2](https://github.com/DT357/token-action-hud-cnc-reforged/releases/tag/v0.1.1-beta.2) targets Castles & Crusades 2.1.1.** Install the [versioned manifest](https://github.com/DT357/token-action-hud-cnc-reforged/releases/download/v0.1.1-beta.2/module.json) with Token Action HUD Core 2.1.2 and socketlib 1.1.3. See the [current release notes](Docs/RELEASE-0.1.1-beta.2.md) for installation and the [validation record](Docs/VALIDATION.md) for test coverage. Use [beta.1](https://github.com/DT357/token-action-hud-cnc-reforged/releases/tag/v0.1.1-beta.1) with C&C 2.0.6.
 
-Read the packaged [beta release notes](RELEASE-NOTES.md) for exact tested versions, installation and known limitations. Core 2.1.2 can lose its customization menu after full HUD close/reopen and can throw resize errors during concurrent refresh on v14. Finish/cancel open dialogs, reload the affected client and reselect the token to recover; reload restores the menu in tested clients and is temporary layout-recovery guidance, not a permanent fix. [Beta preparation](Docs/BETA-RELEASE.md) records the exact artifact tests; [publication verification](Docs/PUBLICATION.md) records the public release, CI and download checks.
+Use the spell name to post a description. **Damage** uses the sheet’s caster level and target checks. Neither action consumes preparation. Unprepared spells stay visible. Use the character sheet to cast. SIEGE uses C&C’s level controls, bonuses, encumbrance, private outcomes and CK requests. A failed CK request stops without posting. Right-click an Item to open its sheet. The HUD rechecks access when a prompted Feature is confirmed.
 
-Install through Foundry's **Add-on Modules → Install Module → Manifest URL** using the [beta manifest](https://github.com/DT357/token-action-hud-cnc-reforged/releases/download/v0.1.1-beta.1/module.json). Enable Token Action HUD Core and socketlib with Reforged in a C&C 2.0.6 world. This URL pins beta.1; it is not an automatically advancing beta channel.
-
-Real tests use Foundry **13.351 / Node 22.23.2** and **14.368 / Node 24.15.0**, C&C **2.0.6**, Core **2.1.2**, socketlib **1.1.3**, and Edge **155.0.4283.62**, with concurrent GM/owner/non-owner clients on default/prefixed routes. See [current coverage](Docs/RUNTIME-COVERAGE.md), [the C&C 2.0.6 assessment](Docs/CNC-2.0.6-ACCEPTANCE.md) and [upstream errors](Docs/UPSTREAM-ERRORS.md) for historical failures and remaining stable gates. External review is optional.
-
-Weapon modes appear as separate actions; attack cards and sheet controls handle weapon damage. Spell preparation stays manual and unprepared spells remain visible. Multiple selected tokens offer initiative and Core token utilities. Unmodified right-click opens Item sheets, awaiting the render so duplicate clicks and asynchronous failures stay guarded. Missing system capabilities expose sheet access.
+The unlocked Edit menu returns when the HUD reopens. If Core 2.1.2 reports a `customWidth` error while the actor updates, select **Foundry VTT Dark Docked Left** under **Style** in Token Action HUD Core settings. This avoided the error in stress tests on both Foundry builds.
 
 Initiative and Core token utilities require controlled tokens. Initiative uses existing combatants in the active scene encounter. An actor-only HUD supports Item/check actions on the assigned Actor even when Core attaches an uncontrolled scene-token candidate; the HUD creates no encounter or combatant implicitly.
 
@@ -18,7 +14,7 @@ Initiative and Core token utilities require controlled tokens. Initiative uses e
 
 | Directory | Kind / ID | Version | Git state | Ownership |
 | --- | --- | --- | --- | --- |
-| This repository root | Module / `token-action-hud-cnc-reforged` | `0.1.1-beta.1` | `main`, inherited upstream history retained | DT357 |
+| This repository root | Module / `token-action-hud-cnc-reforged` | `0.1.1-beta.2` | `main`, inherited upstream history retained | DT357 |
 
 Canonical local path: `F:\Projects\Foundry Development\Modules\token-action-hud-cnc-reforged`.
 This is a standalone module repository. C&C is a reference dependency; there is no active system package here.
@@ -35,13 +31,13 @@ The maintainer-authorized public repository, source commit/push and `v0.1.1-beta
 
 | Component | Intended baseline | Verification status |
 | --- | --- | --- |
-| Foundry | 13.351+ and 14.x | Packaged 13.351/14.368 scenarios exercised; upstream acceptance failures remain |
-| Castles & Crusades | 2.0.6 | Published package/source pinned; prior 2.0.5 preserved; no local system patch |
-| Token Action HUD Core | 2.1.2 / API family 2.1 | Registration/extender tests pass; close/reopen customization failure remains |
-| socketlib | v1.1.3 in disposable installations | Owner request → active GM damage workflow exercised on both builds |
-| Node.js | 22+ | Active checks pass on 22.23.2 and 24.15.0; hosted Node 22 CI passed for the tagged source |
+| Foundry | 13.351 and 14.371 | See [validation](Docs/VALIDATION.md) for the exact local runs |
+| Castles & Crusades | 2.1.1 | Published ZIP, pinned exactly in this beta |
+| Token Action HUD Core | 2.1.2 / API family 2.1 | Public group menu hook for TAH-01 |
+| socketlib | 1.1.3 | Separate dependency |
+| Node.js | 22.24.0 and 24.24.0 | Local test runtimes for v13 and v14 respectively |
 
-The system relationship selects 2.0.6 exactly to keep development tied to reviewed source and exclude the known 2.0.5 authorization defect. Widen it only after reviewing and testing another release.
+The reference checkout remains at 2.0.6 for historical comparisons. The actual compatibility target is the released 2.1.1 package.
 
 ## Structure
 
@@ -54,7 +50,7 @@ languages/                  Module-owned English labels
 test/                       Active tests, Core/system conformance, legacy reproductions
 Docs/                       Analysis, implementation plan, validation records
 Handoffs/                   Continuity and optional review material
-References/                 Current system, original HUD, Core source checkouts
+References/                 Pinned 2.0.6 system, original HUD, Core source checkouts
 References/provenance/      Reference lock and published Core manifest snapshot
 Archive/References/         Historical C&C 1.0.6 source checkout
 Archive/Implementation/     Exact pre-refactor runtime safety copy
@@ -75,9 +71,9 @@ npm run build
 npm run package:zip
 ```
 
-`check` validates syntax, transitive runtime imports/assets, manifest/allowlist, and 56 active success tests, including required beta documentation. `verify:references` checks pinned commits, origins, clean checkouts, and selected hashes. `test:conformance` runs 13 tests against actual pinned system helpers and Core's managers, layout, handlers, and Item Macro extender. `test:compatibility` runs eight pristine-old-HUD defect reproductions. The last three commands require local references; none prove real client behavior.
+`check` validates syntax, transitive runtime imports/assets, manifest/allowlist, and 66 active success tests, including required beta documentation. `verify:references` checks pinned commits, origins, clean checkouts, and selected hashes. `test:conformance` runs 13 tests against actual pinned system helpers and Core's managers, layout, handlers, and Item Macro extender. `test:compatibility` runs eight pristine-old-HUD defect reproductions. The last three commands require local references; none prove real client behavior.
 
-`build` stages 11 allowlisted files, including user-facing release notes, under `dist/token-action-hud-cnc-reforged/` and writes a SHA-256 inventory. Windows `package:zip` creates `dist/token-action-hud-cnc-reforged.zip`, then checks its entry list and every file's bytes. `module.json` is at the ZIP root. Verified beta handoff assets are under `dist/beta/0.1.1-beta.1/`. Commands do not deploy or publish. Unexpected stale build files cause a failure instead of automatic deletion.
+`build` stages 11 allowlisted files, including user-facing release notes, under `dist/token-action-hud-cnc-reforged/` and writes a SHA-256 inventory. Windows `package:zip` creates `dist/token-action-hud-cnc-reforged.zip`, then checks its entry list and every file's bytes. `module.json` is at the ZIP root. Versioned beta assets are under `dist/beta/`. Commands do not deploy or publish. Unexpected stale build files cause a failure instead of automatic deletion.
 
 CI runs reference-independent checks and staging; Foundry and reference-dependent reproductions remain local. See [reference setup](References/README.md) for a fresh clone.
 
@@ -88,7 +84,7 @@ CI runs reference-independent checks and staging; Foundry and reference-dependen
 - [Implementation plan](Docs/IMPLEMENTATION-PLAN.md): ordered P0–P7 phases, test-first changes, packaging, runtime acceptance, and final release assessment.
 - [HUD readiness](Docs/HUD-READINESS.md): completed HUD deliverables, dev.5 regression fix, package audit and remaining dependency gates.
 - [Beta release preparation](Docs/BETA-RELEASE.md): user-facing notes, known-issue exception, version ordering, exact artifact evidence and publication handoff.
-- [C&C 2.0.6 acceptance](Docs/CNC-2.0.6-ACCEPTANCE.md): published-release provenance, changed contracts and current system regression results.
+- [C&C 2.0.6 acceptance](Docs/CNC-2.0.6-ACCEPTANCE.md): published-release provenance, historical contracts and regression results.
 - [Upstream-error handoff](Docs/UPSTREAM-ERRORS.md): two C&C system defects and two separate HUD Core defects, with reproductions and evidence for the maintainer's update work.
 - [Validation record](Docs/VALIDATION.md): results and gates not run.
 - [Reference provenance](References/provenance/references.json): commits and hashes.

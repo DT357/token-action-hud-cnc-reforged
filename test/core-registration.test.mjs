@@ -45,9 +45,9 @@ test("workflow imports respect route prefixes and isolate a missing helper famil
   const { runtime, diagnostics } = createRuntime({ prefix: "/foundry" });
   const routes = [];
   const exports = Object.fromEntries([
-    "determineLegacyWeaponAttackType", "createDamageChatCard", "getWeaponAttackModes",
+    "determineLegacyWeaponAttackType", "getWeaponAttackModes",
     "buildBonusRollFormula", "appendRollFormulaModifier", "promptRollWorkflowOptions",
-    "createSiegeCheckChatCard", "postTargetedDamageCards", "getRollToMessageOptions",
+    "createSiegeCheckChatCard", "preparedCharacterEncumbrance", "askKeeper", "requestSpellCast", "getRollToMessageOptions",
     "buildMonsterHitPointFormula",
   ].map((name) => [name, () => {}]));
   const adapter = await loadCncWorkflows({ runtime, importModule: async (route) => {
@@ -55,12 +55,12 @@ test("workflow imports respect route prefixes and isolate a missing helper famil
     if (route.endsWith("actor-siege-workflow.js")) throw new Error("Missing SIEGE helper");
     return exports;
   } });
-  assert.equal(routes.length, 7);
-  assert.equal(new Set(routes).size, 7);
+  assert.equal(routes.length, 9);
+  assert.equal(new Set(routes).size, 9);
   assert.ok(routes.every((route) => route.startsWith("/foundry/systems/castles-and-crusades/")));
   assert.equal(adapter.capabilities.siege, false);
   assert.equal(adapter.capabilities.modes, true);
-  assert.equal(adapter.capabilities.spellDamage, true);
+  assert.ok(routes.some((path) => path.endsWith("/adjudication.js")));
   assert.equal(diagnostics.length, 1);
 });
 
@@ -73,3 +73,51 @@ test("registration failure is caught inside the callback and never emits ready",
   assert.equal(hooks.length, 0);
   assert.equal(diagnostics.length, 1);
 });
+
+for (const generation of [13, 14]) {
+  test(`Core 2.1.2 restores one Edit menu per reopened group container on v${generation}`, async () => {
+    const { runtime } = createRuntime();
+    const handlers = {};
+    runtime.Hooks.once = runtime.Hooks.on = (name, fn) => { handlers[name] = fn; };
+    const menus = [];
+    class Menu {
+      constructor(element, selector) { menus.push({ element, selector, menu: this }); }
+    }
+    runtime.foundry.applications = { ux: { ContextMenu: { implementation: Menu } } };
+    runtime.game.release = { generation };
+    let enabled = false;
+    runtime.game.settings.get = () => enabled;
+    let groups = {};
+    const hud = runtime.game.tokenActionHud = {
+      isUnlocked: true, element: { querySelector: () => groups, contains: (node) => node === groups }
+    };
+    await registerIntegration({ version: "2.1.2", api: coreApi }, { runtime, loadAdapter: async () => ({}) });
+    assert.equal(handlers.tokenActionHudCoreGroupContextMenu, undefined);
+    handlers.closeTokenActionHud(hud);
+    const render = (app = hud) => handlers.tokenActionHudCoreGroupContextMenu(
+      [{ label: "Edit", onClick: (event, target) => target }], { tokenActionHud: app });
+    render();
+    enabled = true;
+    render({});
+    assert.equal(menus.length, 0);
+    render();
+    render();
+    assert.equal(menus.length, 1);
+    assert.equal(menus[0].element, groups);
+    assert.match(menus[0].selector, /\.tah-unlocked .*groupButton/);
+    const { menu } = menus[0];
+    menu.onOpen();
+    const [edit] = menu.menuItems;
+    assert.equal(generation === 13 ? edit.name : edit.label, "Edit");
+    assert.equal(generation === 13 ? edit.callback(groups) : edit.onClick({}, groups), groups);
+    enabled = false;
+    menu.onOpen();
+    assert.deepEqual(menu.menuItems, []);
+    enabled = true;
+    groups = {};
+    menu.onOpen();
+    assert.deepEqual(menu.menuItems, []);
+    render();
+    assert.equal(menus.length, 2);
+  });
+}

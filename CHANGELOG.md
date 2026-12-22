@@ -1,5 +1,12 @@
 # Change Log
 
+## 0.1.1-beta.2 — 2026-12-22, GitHub prerelease
+
+- Target C&C 2.1.1. Use the system SIEGE preview, level options, bonuses, burden and CK privacy workflows, including player requests and Ctrl quick rolls.
+- Use the current spell level, post descriptions without casting, and send damage through the sheet for caster level and stale request checks.
+- Recheck prompted Feature and Item ownership, formula and default visibility before rolling.
+- Restore unlocked group header menus after closing and reopening Core 2.1.2 through its public group menu hook. See the [release notes](Docs/RELEASE-0.1.1-beta.2.md) for the Docked Left workaround for TAH-02.
+
 ## Beta publication - 2026-10-21
 - Create the public DT357 repository, preserve upstream history, and commit/push the project under the maintainer's explicit publication request.
 - Publish annotated tag `v0.1.1-beta.1` at `bfde1cca87899bf785068209facb3e3a48e55898` as a GitHub prerelease with the five exact prepared assets and release notes. Hosted Node 22 CI passes for this source.

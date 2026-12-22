@@ -1,11 +1,13 @@
 import { SYSTEM_ID, escapeHtml, isOwned, localize } from "./constants.js";
 
 const SYSTEM_EXPORTS = {
-  "castles_crusades.js": ["determineLegacyWeaponAttackType", "createDamageChatCard"],
+  "scripts/equipment-rules.js": ["determineLegacyWeaponAttackType"],
   "scripts/roll-helpers.js": ["getWeaponAttackModes", "buildBonusRollFormula", "appendRollFormulaModifier"],
   "scripts/roll-workflow.js": ["promptRollWorkflowOptions"],
-  "scripts/actor-siege-workflow.js": ["createSiegeCheckChatCard"],
-  "scripts/actor-combat-workflow.js": ["postTargetedDamageCards"],
+  "scripts/actor-siege-workflow.js": ["buildSiegeCheck", "siegeBonusRows", "createSiegeCheckChatCard"],
+  "scripts/actor-derived-data.js": ["preparedCharacterEncumbrance"],
+  "scripts/spell-preparation.js": ["requestSpellCast"],
+  "scripts/adjudication.js": ["askKeeper"],
   "scripts/roll-mode-helpers.js": ["getRollToMessageOptions"],
   "scripts/monster-token-initialization.js": ["buildMonsterHitPointFormula"],
 };
@@ -30,8 +32,9 @@ export async function loadCncWorkflows({ runtime = globalThis, importModule = (u
   const workflows = {
     capabilities: {
       modes: has("getWeaponAttackModes", "determineLegacyWeaponAttackType"),
-      siege: has(...common, "createSiegeCheckChatCard"),
-      spellDamage: has(...common, "postTargetedDamageCards", "createDamageChatCard"),
+      siege: has("promptRollWorkflowOptions", "buildSiegeCheck", "siegeBonusRows", "createSiegeCheckChatCard",
+        "preparedCharacterEncumbrance", "askKeeper"),
+      spellDescription: has("requestSpellCast"),
       monsterSave: has(...common),
       hitDice: has(...common, "buildMonsterHitPointFormula"),
       unit: has(...common, "buildBonusRollFormula"),
@@ -50,21 +53,22 @@ export async function loadCncWorkflows({ runtime = globalThis, importModule = (u
   };
 
   // Only request assembly belongs here. The system owns dialogs, cards, and combat rules.
-  const buildRequest = (payload, actor, item) => {
+  const buildRequest = (payload, actor, options) => {
     if (payload.kind === "siege") {
       const ability = actor.system.abilities?.[payload.key];
       if (!ability) throw new Error("Ability unavailable");
-      const isPrime = Boolean(ability.ccprimary);
+      const label = abilityLabel(payload.key);
+      const siege = helpers.buildSiegeCheck({
+        system: actor.system, abilityKey: payload.key, challengeBase: siegeBase(ability.ccprimary), options,
+        encumbrance: helpers.preparedCharacterEncumbrance(actor.system, actor.items, {
+          enabled: runtime.game.settings.get(SYSTEM_ID, "enableEncumbrance") ?? false,
+        }),
+      });
       return {
-        title: `${abilityLabel(payload.key)} ${localize(runtime, "TLGCC.SiegeCheck")}`,
-        formula: `1d20 + ${Number(ability.bonus) || 0} + ${Number(actor.system.level?.value) || 0}`,
-        isSiegeCheck: true, isPrime, challengeBase: siegeBase(isPrime),
+        title: `${actor.name} · ${label} ${localize(runtime, "TLGCC.SiegeCheck")}`,
+        formula: siege.formula, isSiegeCheck: true, siege, isPrime: siege.isPrime, challengeBase: siege.challengeBase,
+        bonusRows: helpers.siegeBonusRows(siege, false, label),
       };
-    }
-    if (payload.kind === "spellDamage") {
-      const formula = String(item.system.spelldmg?.value ?? "").trim();
-      if (!formula) throw new Error("Spell damage unavailable");
-      return { title: `${localize(runtime, "TLGCC.Damage")} - ${item.name}`, formula, modifierLabel: "TLGCC.DamageModifier" };
     }
     if (payload.kind === "monsterSave") {
       const bonus = Math.max(0, Math.floor(Number(actor.system.hitDice?.number) || 0));
@@ -103,46 +107,66 @@ export async function loadCncWorkflows({ runtime = globalThis, importModule = (u
       }
       return actor.sheet.requestWeaponRoll(item, { attackType: payload.mode, skipDialog: context.skipDialog });
     }
-    if (payload.kind === "item") {
-      if (typeof item.requestRoll !== "function") throw new Error("Item workflow unavailable");
-      // Omitting rollMode lets the system preserve per-Item blind defaults.
-      return item.requestRoll({ skipDialog: context.skipDialog });
+    if (payload.kind === "spellDamage") {
+      if (!String(item.system.spelldmg?.value ?? "").trim() || typeof actor.sheet?.requestDamageRoll !== "function") {
+        throw new Error("Spell damage unavailable");
+      }
+      return actor.sheet.requestDamageRoll(item, { skipDialog: context.skipDialog });
     }
-    if (!workflows.capabilities[payload.kind]) throw new Error("System workflow unavailable");
     const refresh = async () => {
       const fresh = context.revalidate ? await context.revalidate() : context;
       if (!isOwned(fresh.actor, runtime)) throw new Error("Permission denied");
       return fresh;
     };
-    let request = buildRequest(payload, actor, item);
-    const options = context.skipDialog ? { situationalModifier: 0, rollMode: getMode(), challengeLevel: 0, challengeModifier: 0 }
-      : await helpers.promptRollWorkflowOptions(request);
-    if (!options) return;
-    ({ actor, item } = await refresh());
-    request = buildRequest(payload, actor, item);
-    const formula = helpers.appendRollFormulaModifier(request.formula, options.situationalModifier ?? 0);
-    const rollMode = options.rollMode ?? getMode();
-    if (payload.kind === "spellDamage") {
-      const targets = Array.from(runtime.game.user.targets ?? []).filter(Boolean);
-      if (targets.length) {
-        return helpers.postTargetedDamageCards({ actor, item, formula, rollMode, targetedTokens: targets,
-          createDamageCard: helpers.createDamageChatCard,
-          notifyMissingTarget: (target) => runtime.ui.notifications.warn(runtime.game.i18n.format("TLGCC.ChatActionTargetMissing", { target })),
-          targetFallback: localize(runtime, "TLGCC.Target"),
-        });
+    if (payload.kind === "item") {
+      if (item.type === "spell") {
+        if (!workflows.capabilities.spellDescription) throw new Error("Spell description unavailable");
+        return helpers.requestSpellCast(item, { descriptionOnly: true });
       }
+      if (typeof item.requestRoll !== "function") throw new Error("Item workflow unavailable");
+      const request = item.getRollWorkflowRequest?.();
+      if (context.skipDialog || request?.skipDialog) {
+        // Omitting rollMode lets the system preserve per-Item blind defaults.
+        return item.requestRoll({ skipDialog: context.skipDialog });
+      }
+      // C&C requestRoll proceeds directly from confirmation to roll without rechecking access.
+      if (!request || !has("promptRollWorkflowOptions")) throw new Error("Item workflow unavailable");
+      const type = item.type;
+      const options = await helpers.promptRollWorkflowOptions(request);
+      if (!options) return;
+      const fresh = await refresh();
+      const current = fresh.item?.getRollWorkflowRequest?.();
+      if (!current || fresh.item.type !== type || current.formula !== request.formula ||
+          current.defaultRollMode !== request.defaultRollMode) throw new Error("Stale Item request");
+      return fresh.item.roll(options);
     }
-    const roll = new runtime.Roll(formula, actor.getRollData());
-    await roll.evaluate();
-    ({ actor, item } = await refresh());
-    if (payload.kind === "siege") {
-      return helpers.createSiegeCheckChatCard({ actor, abilityLabel: abilityLabel(payload.key), isPrime: request.isPrime,
-        challengeBase: request.challengeBase, challengeLevel: options.challengeLevel ?? 0,
-        challengeModifier: options.challengeModifier ?? 0, roll, rollMode,
+    if (!workflows.capabilities[payload.kind]) throw new Error("System workflow unavailable");
+    const options = context.skipDialog ? { situationalModifier: 0, rollMode: getMode() }
+      : await helpers.promptRollWorkflowOptions(buildRequest(payload, actor));
+    if (!options) return;
+    ({ actor } = await refresh());
+    const request = buildRequest(payload, actor, options);
+    const rollMode = options.rollMode ?? getMode();
+    if (request.siege) {
+      // A private player request must never fall through to a local roll.
+      if (options.hiddenChallenge && !runtime.game.user.isGM) {
+        if (!helpers.askKeeper(actor, payload.key, false, rollMode)) {
+          runtime.ui.notifications.warn(localize(runtime, "TLGCC.CKRequestFailed"));
+        }
+        return;
+      }
+      const roll = new runtime.Roll(request.siege.formula);
+      await roll.evaluate();
+      ({ actor } = await refresh());
+      return helpers.createSiegeCheckChatCard({ actor, abilityLabel: abilityLabel(payload.key),
+        ...request.siege, hidden: Boolean(options.hiddenChallenge), roll, rollMode,
       });
     }
+    const formula = helpers.appendRollFormulaModifier(request.formula, options.situationalModifier ?? 0);
+    const roll = new runtime.Roll(formula, actor.getRollData());
+    await roll.evaluate();
+    ({ actor } = await refresh());
     let label = request.title;
-    if (payload.kind === "spellDamage") label = `${localize(runtime, "TLGCC.Damage")} → ${item.name}`;
     if (payload.kind === "monsterSave") label += ` (${localize(runtime, "TLGCC.Level")} ${Number(actor.system.hitDice?.number) || 0})${actor.system.msaves?.value ? ` (${actor.system.msaves.value})` : ""}`;
     let flavor = `Roll: <b>${escapeHtml(label)}</b>`;
     if (payload.kind !== "unit" && (runtime.game.settings.get(SYSTEM_ID, "showDetailedFormulas") ?? true)) flavor += `<br><em>(${escapeHtml(formula)})</em>`;
