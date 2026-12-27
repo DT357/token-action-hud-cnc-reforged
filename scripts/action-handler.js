@@ -11,7 +11,7 @@ export function createActionHandler(coreApi, workflows, runtime) {
 
     async buildSystemActions(groupIds) {
       const groups = new Map();
-      const add = (group, name, payload, { item, primary = false, badge, unavailable = false } = {}) => {
+      const add = (group, name, payload, { item, primary = false, badge, tooltip = name, unavailable = false } = {}) => {
         if (groupIds && !groupIds.includes(group)) return;
         const identity = [payload.actorUuid ?? "selection", payload.kind, payload.itemId ?? payload.key ?? "",
           payload.mode ?? "", ...(payload.tokenUuids ?? [])].join(":");
@@ -19,7 +19,7 @@ export function createActionHandler(coreApi, workflows, runtime) {
           // Core's Item Macro extender matches the primary action using the embedded Item ID.
           id: primary ? item.id : `cnc:${identity}`, name, fullName: name, system: { v: 1, ...payload },
           encodedValue: encodeAction(payload, this.delimiter), systemSelected: true,
-          tooltip: escapeHtml(unavailable ? `${name}: ${localize(runtime, "CNCREFORGED.UseSheet")}` : name),
+          tooltip: escapeHtml(unavailable ? `${name}: ${localize(runtime, "CNCREFORGED.UseSheet")}` : tooltip),
           ...(item && { isItem: true, img: item.img }),
           ...(badge !== undefined && { info1: { text: String(badge) } }),
         };
@@ -35,12 +35,17 @@ export function createActionHandler(coreApi, workflows, runtime) {
         const actorAction = (group, name, kind, key, options) => add(group, name, { ...context, kind, ...(key && { key }) }, options);
         actorAction("combat", localize(runtime, "CNCREFORGED.OpenActor"), "openActor");
         if (actor.type === "character") {
+          const canSave = typeof actor.sheet?.requestAdjudication === "function";
+          const saveLabel = localize(runtime, "TLGCC.SaveAction");
           for (const key of ABILITY_KEYS) {
             const ability = actor.system.abilities?.[key];
             if (!ability) continue;
-            const label = localize(runtime, `TLGCC.Ability${key[0].toUpperCase()}${key.slice(1)}`);
+            const abilityKey = `TLGCC.Ability${key[0].toUpperCase()}${key.slice(1)}`;
+            const label = localize(runtime, abilityKey);
             actorAction("attributes", label, workflows.capabilities.siege ? "siege" : "openActor", key,
               { badge: `${ability.value ?? 0}${ability.ccprimary ? " P" : ""}`, unavailable: !workflows.capabilities.siege });
+            actorAction("saves", `${label} ${saveLabel}`, canSave ? "save" : "openActor", canSave ? key : `save-${key}`,
+              { badge: ability.ccprimary ? "P" : undefined, tooltip: localize(runtime, `${abilityKey}Save`), unavailable: !canSave });
           }
         }
         for (const item of actor.items.values()) {

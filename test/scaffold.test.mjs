@@ -16,11 +16,11 @@ test("fork manifest uses its own identity, repository, and author list", () => {
   assert.ok(Array.isArray(manifest.authors));
   assert.ok(manifest.authors.some((author) => author.name === "FistanRaist"));
   assert.ok(manifest.authors.some((author) => author.name === "DT357"));
-  assert.equal(manifest.version, "0.1.1-beta.2");
+  assert.equal(manifest.version, "0.1.1-beta.4");
   assert.match(manifest.description, /beta/i);
   assert.match(manifest.description, /Core 2\.1\.2/);
-  assert.match(manifest.manifest, /\/releases\/download\/v0\.1\.1-beta\.2\/module\.json$/);
-  assert.match(manifest.download, /\/releases\/download\/v0\.1\.1-beta\.2\/token-action-hud-cnc-reforged\.zip$/);
+  assert.match(manifest.manifest, /\/releases\/download\/v0\.1\.1-beta\.4\/module\.json$/);
+  assert.match(manifest.download, /\/releases\/download\/v0\.1\.1-beta\.4\/token-action-hud-cnc-reforged\.zip$/);
   assert.equal(manifest.compatibility.verified, undefined);
 });
 
@@ -28,7 +28,7 @@ test("manifest dependencies describe the intended modern baseline", () => {
   const system = manifest.relationships.systems.find((entry) => entry.id === "castles-and-crusades");
   const core = manifest.relationships.requires.find((entry) => entry.id === "token-action-hud-core");
   assert.equal(system.compatibility.minimum, "2.1.1");
-  assert.equal(system.compatibility.maximum, "2.1.1");
+  assert.equal(system.compatibility.maximum, "2.1.2");
   assert.equal(core.compatibility.minimum, "2.1.2");
   assert.equal(core.minimum, undefined);
   assert.ok(manifest.relationships.requires.some((entry) => entry.id === "socketlib"));

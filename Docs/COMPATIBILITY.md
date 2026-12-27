@@ -1,5 +1,9 @@
 # Compatibility investigation — 2026-10-04
 
+## 2026-12-26 — C&C 2.1.2 development build
+
+Foundry compares the installed system version to the HUD’s system relationship. The development ZIP identifies itself as 2.1.2 even though the C&C source manifest still reads 2.1.1. Beta.2’s 2.1.1 maximum disabled the module. Local beta.3 supports 2.1.1 through 2.1.2. The development changes to SIEGE card titles and spell effects preserve the HUD’s existing calls. The Core and Foundry ranges are unchanged. See [validation](VALIDATION.md).
+
 ## 2026-12-22 — active compatibility target
 
 0.1.1-beta.2 targets C&C **2.1.1** exactly, with Core API **2.1**. The [validation record](VALIDATION.md) covers the unmodified published system ZIP, Foundry 13.351 and 14.371. The [design update](DESIGN.md) lists changed workflow contracts. The pinned 2.0.6 checkout and earlier results below remain historical. No verified compatibility field has been added.

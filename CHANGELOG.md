@@ -1,5 +1,15 @@
 # Change Log
 
+## 0.1.1-beta.4 — 2026-12-27, GitHub prerelease
+
+- Add a **Saves** dropdown after **Attributes** for characters. Each ability uses the sheet’s saving throw dialog, including save bonuses and private CK requests. Mark prime abilities and show the system’s save descriptions in full tooltips.
+- Keep saved layouts intact. Add **Saves** as a system subgroup to include the buttons in a customized layout.
+
+## 0.1.1-beta.3 — 2026-12-26, local candidate
+
+- Allow Foundry to enable the HUD on the C&C 2.1.2 development build. Keep 2.1.1 as the minimum and retain the existing HUD actions.
+- Include the [Docked Left workaround](RELEASE-NOTES.md#core-212) for the separate Core resize issue.
+
 ## 0.1.1-beta.2 — 2026-12-22, GitHub prerelease
 
 - Target C&C 2.1.1. Use the system SIEGE preview, level options, bonuses, burden and CK privacy workflows, including player requests and Ctrl quick rolls.

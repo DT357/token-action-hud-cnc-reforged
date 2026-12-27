@@ -21,7 +21,7 @@ export function escapeHtml(value) {
 
 const ACTION_FIELDS = {
   weapon: ["itemId", "mode", "rangedMode"], item: ["itemId"], spellDamage: ["itemId"],
-  openItem: ["itemId"], openActor: ["key"], siege: ["key"], monsterSave: [], hitDice: [],
+  openItem: ["itemId"], openActor: ["key"], siege: ["key"], save: ["key"], monsterSave: [], hitDice: [],
   unit: ["key"], initiative: ["tokenUuids"],
 };
 
@@ -50,7 +50,7 @@ export function decodeAction(value, delimiter = "|") {
   }
   if (payload.kind === "weapon" && (!["melee", "ranged"].includes(payload.mode)
     || (payload.mode === "ranged" && !["thrown", "propelled"].includes(payload.rangedMode)))) throw new Error("Invalid weapon mode");
-  if (payload.kind === "siege" && !ABILITY_KEYS.includes(payload.key)) throw new Error("Invalid ability");
+  if (["siege", "save"].includes(payload.kind) && !ABILITY_KEYS.includes(payload.key)) throw new Error("Invalid ability");
   if (payload.kind === "unit" && !["mainAttack", "mainDamage", "formationAttack", "formationDamage", "morale"].includes(payload.key)) {
     throw new Error("Invalid unit action");
   }

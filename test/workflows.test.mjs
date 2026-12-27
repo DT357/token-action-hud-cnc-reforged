@@ -72,6 +72,23 @@ test("Item requests preserve system blind defaults and falsey results cause no r
   assert.equal(fixture.requests.length + fixture.rolls.length, 0);
 });
 
+test("character saves use the sheet's resolved save even with Ctrl, with no second roll on cancel", async () => {
+  const fixture = await setup();
+  const calls = [];
+  fixture.actor.sheet.requestAdjudication = async (options) => { calls.push(options); };
+  const save = { kind: "save", key: "str" };
+  for (const ctrl of [false, true]) {
+    fixture.context.skipDialog = ctrl;
+    await fixture.execute(save);
+  }
+  assert.deepEqual(calls, [{ ability: "str", save: true }, { ability: "str", save: true }]);
+  assert.equal(fixture.requests.length + fixture.cards.length + fixture.rolls.length, 0);
+  await assert.rejects(fixture.execute({ ...save, key: "dex" }), /unavailable/i);
+  delete fixture.actor.sheet.requestAdjudication;
+  await assert.rejects(fixture.execute(save), /unavailable/i);
+  assert.equal(calls.length, 2);
+});
+
 test("SIEGE uses configured bases, the system dialog, and result card", async () => {
   const fixture = await setup();
   await fixture.execute({ kind: "siege", key: "str" });

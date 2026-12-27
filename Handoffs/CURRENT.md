@@ -1,4 +1,12 @@
-# Reforged implementation handoff — 2026-12-22
+# Reforged implementation handoff — 2026-12-27
+
+## GitHub prerelease beta.4 — 2026-12-27
+
+Use `dist/beta/0.1.1-beta.4/token-action-hud-cnc-reforged.zip` for the character **Saves** dropdown on C&C 2.1.1 and the 2.1.2 development build. Existing layouts can add the Saves system subgroup without resetting. See [usage](../RELEASE-NOTES.md#character-saves) and [validation](../Docs/VALIDATION.md). Beta.3 remains archived locally. See the [beta.4 release notes](../Docs/RELEASE-0.1.1-beta.4.md) for installation and the Core workaround.
+
+## Local beta.3 — 2026-12-26
+
+The C&C development ZIP reports 2.1.2. Beta.2 was disabled by its system maximum. Use `dist/beta/0.1.1-beta.3/token-action-hud-cnc-reforged.zip` for local testing with 2.1.1 or 2.1.2. The [validation record](../Docs/VALIDATION.md) lists exact builds and limitations. Beta.2 remains the published prerelease. The separate resize issue is tracked as [Core #389](https://github.com/Larkinabout/fvtt-token-action-hud-core/issues/389).
 
 ## Current checkpoint — 2026-12-22
 

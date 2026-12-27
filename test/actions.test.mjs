@@ -13,6 +13,32 @@ async function actionsFor(actor, { tokens = [], workflows = actionWorkflows(), g
   return handler.groups.flatMap(({ actions }) => actions);
 }
 
+test("Saves lists the character's available abilities with distinct IDs, tooltips and prime markers", async () => {
+  const keys = ["str", "dex", "con", "int", "wis", "cha"];
+  const abilities = Object.fromEntries(keys.map((key) => [key, { value: 13, ccprimary: key === "str" }]));
+  const actor = actorFixture({ system: { abilities } });
+  actor.sheet.requestAdjudication = async () => {};
+  const saves = await actionsFor(actor, { groupIds: ["saves"] });
+  assert.deepEqual(saves.map((action) => action.system.key), keys);
+  assert.ok(saves.every((action) => action.system.kind === "save" && action.system.actorUuid === actor.uuid));
+  assert.equal(saves[0].tooltip, "TLGCC.AbilityStrSave");
+  assert.equal(saves[0].info1.text, "P");
+  assert.equal(saves[1].info1, undefined);
+  const all = await actionsFor(actor, { groupIds: ["attributes", "saves"] });
+  assert.equal(new Set(all.map((action) => action.id)).size, 12);
+  for (const type of ["unit", "monster"]) {
+    assert.deepEqual(await actionsFor(actorFixture({ type }), { groupIds: ["saves"] }), []);
+  }
+});
+
+test("missing save and check workflows leave separate sheet shortcuts", async () => {
+  const workflows = actionWorkflows();
+  workflows.capabilities.siege = false;
+  const shortcuts = await actionsFor(actorFixture(), { workflows, groupIds: ["attributes", "saves"] });
+  assert.equal(new Set(shortcuts.map((action) => action.id)).size, 2);
+  assert.ok(shortcuts.every((action) => action.system.kind === "openActor" && action.tooltip.includes("UseSheet")));
+});
+
 test("weapon actions reflect system modes and have distinct identities", async () => {
   const actor = actorFixture();
   actor.sheet.requestWeaponRoll = async () => {};

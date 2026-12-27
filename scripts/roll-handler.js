@@ -54,7 +54,7 @@ export function createRollHandler(coreApi, workflows, runtime) {
       if (payload.kind === "weapon" && item.type !== "weapon") throw new Error("Invalid weapon Item");
       if (payload.kind === "spellDamage" && item.type !== "spell") throw new Error("Invalid spell Item");
       if (payload.kind === "item" && !["feature", "spell", "item", "armor", "container"].includes(item.type)) throw new Error("Invalid Item type");
-      if ((payload.kind === "siege" && actor.type !== "character")
+      if ((["siege", "save"].includes(payload.kind) && actor.type !== "character")
         || (["monsterSave", "hitDice"].includes(payload.kind) && actor.type !== "monster")
         || (payload.kind === "unit" && actor.type !== "unit")) throw new Error("Invalid actor type");
       if (!isOwned(actor, runtime)) throw new Error("Permission revoked");

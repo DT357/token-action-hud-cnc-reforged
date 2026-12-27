@@ -1,5 +1,37 @@
 # Scaffold validation — 2026-10-04
 
+## 2026-12-27 — 0.1.1-beta.4 character saves
+
+The same local beta.4 ZIP was installed in each disposable world. All 11 files matched source. SHA-256 `985ec3cf062b8d0685b753953fa8fd92ff93940557c036d979fa7d9269f75db8`. HUD source was `main` at `481b8a3c` plus the local compatibility and Saves changes. The C&C packages match the published 2.1.1 and development 2.1.2 hashes below.
+
+| Foundry / Node | 2.1.2 gameplay | 2.1.2 Saves, prefixed route | 2.1.1 Saves, default route |
+| --- | ---: | ---: | ---: |
+| 13.351 / 22.24.0 | 44/44 | 8/8 | 8/8 |
+| 14.371 / 24.24.0 | 44/44 | 8/8 | 8/8 |
+
+- All six abilities opened their native save dialogs. Ctrl still prompted. Cancelling posted nothing. In a fixture with different check and save bonuses, both the HUD and sheet produced a +8 STR save modifier against challenge class 15. The ordinary STR check used +11. A player’s private WIS request exposed only the CK verdict.
+- Confirmed prime markers, tooltip content, unlinked characters, observer restrictions and separate monster and unit actions. The six buttons fit at 1024 × 768 without overlap. Enter opened the dialog. Adding Saves under Attributes on an older custom layout preserved the renamed Features group after reload.
+- The first narrow-screen runs hit a persistent software-rendering warning over the menu. The test client dismissed that notice on rerun. The HUD archive was unchanged. No unexpected client errors or failed HTTP resources appeared in the final runs.
+- Both Node versions passed 70 active tests. The five pinned references, 13 conformance checks and eight legacy reproductions passed. Foundry runs used Core 2.1.2, socketlib 1.1.3, Playwright 1.62.1 and headless Chromium 151.0.7922.34 with separate CK, owner and observer clients on localhost ports 31351 and 31468. All test servers stopped.
+- Local evidence in the TLG workspace is under `.runtime-tests/token-action-hud-cnc-reforged/` in `saves27-dev-broad01`, `saves27-dev-save01`, `saves27-dev-save02`, `saves27-released-save01` and `saves-20261227/verification.json`. See the [beta.4 release notes](RELEASE-0.1.1-beta.4.md) for installation. The independent Core resize issue remains open.
+
+## 2026-12-26 — 0.1.1-beta.3 local compatibility repair
+
+Foundry’s module manager showed published beta.2 inactive with a disabled checkbox on the 2.1.2 development ZIP on both builds. The dependency test also failed against the 2.1.1 maximum. Raising only the C&C ceiling to 2.1.2 made the checkbox available and checked on both builds. All three clients registered `CncActionHandler`. The 2.1.1 minimum and gameplay code are unchanged.
+
+| Foundry / Node | 2.1.2 gameplay | 2.1.2 focused, prefixed route | 2.1.1 smoke |
+| --- | ---: | ---: | ---: |
+| 13.351 / 22.24.0 | 44/44 | 19/19 | 9/9 |
+| 14.371 / 24.24.0 | 44/44 | 19/19 | 9/9 |
+
+**Browser exception** — During the v13 saved-layout test, the owner client logged one uncaught `activeGM` read in socketlib 1.1.3 (`src/socketlib.js:227`) during concurrent reloads. Layout persistence and reset passed. The separate v13 registration and reload retest passed 2/2 without the exception. The initial error remains recorded. No failed HTTP resources or other unexpected client errors appeared. The [Core resize issue](https://github.com/Larkinabout/fvtt-token-action-hud-core/issues/389) has a separate stress test, which was outside this activation check.
+
+- Local Reforged changes on `main` at `481b8a3c`. ZIP SHA-256 `9c5ac42315e989da9efe9c0ba5561c0e7e41ffc5dc9434fd11dc9fc26fe3228d`. All 11 allowlisted files matched source and each installation. Versioned beta.1 and beta.2 archives are intact.
+- C&C development ZIP from `7968cbf1` plus local changes, SHA-256 `d8f45ec493feaee651af663c7a05e7b47415c85d0760c1695b46b4223a4b4842`. All 50 runtime JavaScript files matched the working tree. The 2.1.1 comparison used the published ZIP recorded below.
+- Core 2.1.2, socketlib 1.1.3, Playwright 1.62.1 and headless Chromium 151.0.7922.34. Separate CK, owner and observer clients used isolated worlds on localhost ports 31351 and 31468. All test servers stopped and transient license files were removed.
+- The 66 active checks passed on each Node version. Five pinned references, 13 conformance checks, eight legacy reproductions and 12 supplemental checks using development system helpers passed.
+- Local evidence in the TLG workspace under `.runtime-tests/token-action-hud-cnc-reforged/` includes `dev212-before01`, `dev212-broad01`, `dev212-focus01`, `dev212-reload01`, `dev212-retained01` and `dev-check-20261226/functional-results.json`. No live deployment, publication or verified compatibility claim.
+
 ## 2026-12-22 — Reforged 0.1.1-beta.2 for C&C 2.1.1
 
 Prerelease based on `87393cd5`. The [current release notes](RELEASE-0.1.1-beta.2.md) include the Core workaround discovered after packaging. Stable acceptance remains open. The earlier published 0.1.1-beta.1 remains unchanged. Exact ZIP and inventory are in `dist/beta/0.1.1-beta.2/`. All 11 allowlisted files match the source and each final installation.

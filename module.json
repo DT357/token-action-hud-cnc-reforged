@@ -1,8 +1,8 @@
 {
   "id": "token-action-hud-cnc-reforged",
   "title": "Token Action HUD C&C Reforged",
-  "description": "Beta HUD integration for Castles & Crusades 2.1.1 and Token Action HUD Core 2.1.2. See RELEASE-NOTES.md for spell preparation and known limitations.",
-  "version": "0.1.1-beta.2",
+  "description": "Beta HUD integration for Castles & Crusades 2.1.1 through 2.1.2 and Token Action HUD Core 2.1.2. See RELEASE-NOTES.md for spell preparation and known limitations.",
+  "version": "0.1.1-beta.4",
   "authors": [
     {
       "name": "DT357",
@@ -25,7 +25,7 @@
         "type": "system",
         "compatibility": {
           "minimum": "2.1.1",
-          "maximum": "2.1.1"
+          "maximum": "2.1.2"
         }
       }
     ],
@@ -51,8 +51,8 @@
     "styles/tah-cnc.css"
   ],
   "url": "https://github.com/DT357/token-action-hud-cnc-reforged",
-  "manifest": "https://github.com/DT357/token-action-hud-cnc-reforged/releases/download/v0.1.1-beta.2/module.json",
-  "download": "https://github.com/DT357/token-action-hud-cnc-reforged/releases/download/v0.1.1-beta.2/token-action-hud-cnc-reforged.zip",
+  "manifest": "https://github.com/DT357/token-action-hud-cnc-reforged/releases/download/v0.1.1-beta.4/module.json",
+  "download": "https://github.com/DT357/token-action-hud-cnc-reforged/releases/download/v0.1.1-beta.4/token-action-hud-cnc-reforged.zip",
   "languages": [
     {
       "lang": "en",
@@ -60,5 +60,5 @@
       "path": "languages/en.json"
     }
   ],
-  "readme": "https://github.com/DT357/token-action-hud-cnc-reforged/blob/v0.1.1-beta.2/RELEASE-NOTES.md"
+  "readme": "https://github.com/DT357/token-action-hud-cnc-reforged/blob/v0.1.1-beta.4/RELEASE-NOTES.md"
 }

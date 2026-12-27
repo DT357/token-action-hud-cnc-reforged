@@ -2,7 +2,7 @@
  * @file module.js
  * @description Token Action HUD C&C Reforged, based on the original integration.
  * @author FistanRaist
- * @version 0.1.1-beta.2
+ * @version 0.1.1-beta.4
  * @license MIT License - See LICENSE file for details
  * @module token-action-hud-cnc-reforged
  * @requires token-action-hud-core@2.1

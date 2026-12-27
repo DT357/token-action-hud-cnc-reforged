@@ -1,5 +1,13 @@
 # Token Action HUD C&C Reforged: implementation plan
 
+## 2026-12-27 — Character saves
+
+Beta.4 adds a custom Saves container with one system subgroup. Each owned character’s available abilities use distinct save actions. Delegate to `actor.sheet.requestAdjudication({ ability, save: true })` even with Ctrl, matching the sheet. An alternate sheet without this method gets a sheet shortcut. Keep Attributes, monster saves and user layouts intact. See [validation](VALIDATION.md).
+
+## 2026-12-26 — Restore activation on C&C 2.1.2
+
+Local beta.3 raises the C&C maximum to 2.1.2. Keep the 2.1.1 minimum and check both endpoints in Foundry’s module manager on v13 and v14. See [validation](VALIDATION.md) for the before and after results.
+
 ## 2026-12-22 — C&C 2.1.1 compatibility
 
 The GitHub prerelease is 0.1.1-beta.2 for exactly 2.1.1. Retain the three product defaults below. The description action now explicitly selects description-only mode. Both server builds passed the functional checks with three clients, including stale requests, CK privacy and menu recovery. See [validation](VALIDATION.md) for results. Stable sign-off remains open. Earlier phase records below describe their original versions.

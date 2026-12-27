@@ -68,6 +68,7 @@ async function setup({ selected = [], placeables = selected, character, itemMacr
 
 test("actual Core routes default actions to child groups and preserves zero spell counts", async () => {
   const actor = actorFixture();
+  actor.sheet.requestAdjudication = async () => {};
   const weapon = itemFixture(actor, { type: "weapon", modes: { canMelee: true, canRanged: true, rangedMode: "thrown" } });
   actor.sheet.requestWeaponRoll = async () => {};
   const spell = itemFixture(actor, { id: "spell", type: "spell", system: { spellLevel: { value: 0 }, prepared: { value: 0 } } });
@@ -77,6 +78,9 @@ test("actual Core routes default actions to child groups and preserves zero spel
   assert.ok(fixture.hud.rollHandler instanceof fixture.RollHandler);
   assert.equal(await fixture.hud.init("controlToken"), true);
   const groups = fixture.hud.groupHandler;
+  assert.equal(groups.getGroup({ nestId: "saves" }).actions.length, 0);
+  assert.deepEqual(groups.getGroup({ nestId: "saves_saves" }).actions.map((action) => action.system.kind), ["save"]);
+  assert.equal(groups.getGroup({ nestId: "attributes_attributes" }).actions[0].system.kind, "siege");
   assert.equal(groups.getGroups({ id: "combat", type: "system" }).length, 1);
   assert.equal(groups.getGroup({ nestId: "combat" }).actions.length, 0);
   const attacks = groups.getGroup({ nestId: "combat_combat" }).actions.filter((action) => action.system.kind === "weapon");
@@ -119,7 +123,7 @@ test("actual Core refresh from single to multiple selection removes Item actions
   await fixture.hud.init("controlToken");
   assert.equal(fixture.hud.actor, null);
   const actions = [...fixture.hud.actionHandler.availableActions.values()];
-  assert.equal(actions.some((action) => action.isItem || action.system.kind === "siege"), false);
+  assert.equal(actions.some((action) => action.isItem || ["siege", "save"].includes(action.system.kind)), false);
   assert.deepEqual(actions.find((action) => action.system.kind === "initiative").system.tokenUuids, [first.document.uuid, second.document.uuid]);
   assert.deepEqual(fixture.hud.groupHandler.getGroup({ nestId: "token_token" }).actions.map((action) => action.id), ["toggleCombat", "toggleVisibility"]);
 });

@@ -30,6 +30,23 @@ test("payload encoding round-trips delimiters and rejects unexpected commands/fi
     { ...payload, v: 2 }, { ...payload, actorUuid: null }]) assert.throws(() => decodeAction(encodeAction(value)));
 });
 
+test("save clicks require a valid ability on the owned character and captured token", async () => {
+  const fixture = setup();
+  const { actorUuid, tokenUuid } = fixture.payload;
+  const save = { kind: "save", key: "dex", actorUuid, tokenUuid };
+  assert.throws(() => decodeAction(encodeAction({ ...save, key: "monster" })), /ability/);
+  await fixture.click(save);
+  await fixture.click({ ...save, tokenUuid: "Token.other" });
+  fixture.actor.type = "monster";
+  await fixture.click(save);
+  fixture.actor.type = "character";
+  fixture.actor.isOwner = false;
+  await fixture.click(save);
+  assert.equal(fixture.calls.length, 1);
+  assert.deepEqual(fixture.calls[0][0], { v: 1, ...save });
+  assert.equal(fixture.notifications.length, 3);
+});
+
 test("click resolves the captured synthetic Actor and passes the live embedded Item", async () => {
   const fixture = setup();
   await fixture.click();

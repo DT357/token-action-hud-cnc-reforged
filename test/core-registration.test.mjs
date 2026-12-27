@@ -21,8 +21,9 @@ test("default layout routes each system group to one child beneath custom contai
   const forkModule = runtime.game.modules.get("token-action-hud-cnc-reforged");
   await registerIntegration({ api: coreApi }, { runtime, loadAdapter: async () => ({}) });
   const defaults = await new forkModule.api.SystemManager().registerDefaults();
-  assert.equal(defaults.layout.length, 8);
-  assert.equal(defaults.groups.length, 17);
+  assert.deepEqual(defaults.layout.map(({ id }) => id),
+    ["attributes", "saves", "combat", "spells", "inventory", "features", "monsterStats", "unitStats", "token"]);
+  assert.equal(defaults.groups.length, 18);
   for (const container of defaults.layout) assert.equal(container.type, "custom");
   const actionTargets = defaults.layout.flatMap((container) => [container, ...container.groups])
     .filter((group) => group.type === "system");

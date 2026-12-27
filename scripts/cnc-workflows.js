@@ -99,6 +99,13 @@ export async function loadCncWorkflows({ runtime = globalThis, importModule = (u
   workflows.execute = async (payload, context) => {
     let { actor, item } = context;
     if (!isOwned(actor, runtime)) throw new Error("Permission denied");
+    if (payload.kind === "save") {
+      if (!actor.system.abilities?.[payload.key] || typeof actor.sheet?.requestAdjudication !== "function") {
+        throw new Error("Save workflow unavailable");
+      }
+      // Like the sheet's Save button, always prompt for a ruling, even with Ctrl.
+      return actor.sheet.requestAdjudication({ ability: payload.key, save: true });
+    }
     if (payload.kind === "weapon") {
       if (!workflows.capabilities.modes || typeof actor.sheet?.requestWeaponRoll !== "function") throw new Error("Weapon workflow unavailable");
       const modes = workflows.weaponModes(item);
