@@ -1,6 +1,8 @@
-# Token Action HUD C&C Reforged 0.1.1-beta.4
+# Token Action HUD C&C Reforged 0.1.1-beta.5
 
-Local beta candidate for **Castles & Crusades 2.1.1 and the 2.1.2 development build**, Token Action HUD Core **2.1.2** (API 2.1) and socketlib **1.1.3**. The acceptance targets are Foundry **13.351** and **14.371**. Stable certification remains open. Beta.1 remains the published build for C&C 2.0.6.
+Reforged now declares compatibility through Foundry **14.371** and still supports **13.351**. This beta changes the version badge in Manage Modules. HUD actions and saved layouts are unchanged.
+
+Use **Castles & Crusades 2.1.1 or 2.1.2**, Token Action HUD Core **2.1.2** (API 2.1) and socketlib **1.1.3**. For C&C 2.0.6, use beta.1.
 
 Foundry disabled beta.2 on C&C 2.1.2 because its manifest capped support at 2.1.1. Beta.3 and later support both 2.1.1 and 2.1.2. After installing, check **Manage Modules** and re-enable Reforged if needed.
 
@@ -24,7 +26,7 @@ If you use a saved layout, unlock the HUD, add a group called **Saves**, then us
 
 ## Local installation
 
-Back up your world and test in a disposable copy. Extract the ZIP to `Data/modules/token-action-hud-cnc-reforged/` with `module.json` directly inside. Enable the dependencies and Reforged, and disable the older C&C integration. Foundry may warn that compatibility is unverified. The beta.4 URLs are reserved for publication. Use the local ZIP until then.
+Back up your world and test in a disposable copy. Extract the ZIP to `Data/modules/token-action-hud-cnc-reforged/` with `module.json` directly inside. Enable the dependencies and Reforged, and disable the older C&C integration. If a message requires Core 2.0.x, check that the original C&C HUD is disabled. Foundry checks each module separately.
 
 Report exact versions, role, token type, selection, route prefix and reproduction steps. Exclude license keys, passwords and private campaign data.
 

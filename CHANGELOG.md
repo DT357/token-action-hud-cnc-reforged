@@ -1,5 +1,9 @@
 # Change Log
 
+## 0.1.1-beta.5 — 2026-12-30, GitHub prerelease
+
+- Mark Reforged as verified through Foundry 14.371. The minimum stays at 13.351. HUD actions, dependency versions and saved layouts are unchanged.
+
 ## 0.1.1-beta.4 — 2026-12-27, GitHub prerelease
 
 - Add a **Saves** dropdown after **Attributes** for characters. Each ability uses the sheet’s saving throw dialog, including save bonuses and private CK requests. Mark prime abilities and show the system’s save descriptions in full tooltips.

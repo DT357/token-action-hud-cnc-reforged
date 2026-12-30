@@ -2,7 +2,9 @@
 
 Fork of [FistanRaist's Token Action HUD Castles & Crusades](https://github.com/FistanRaist/fvtt-token-action-hud-castles-and-crusades), maintained at [DT357/token-action-hud-cnc-reforged](https://github.com/DT357/token-action-hud-cnc-reforged).
 
-**[0.1.1-beta.4](https://github.com/DT357/token-action-hud-cnc-reforged/releases/tag/v0.1.1-beta.4)** supports Castles & Crusades 2.1.1 and the 2.1.2 development build. In Foundry Setup, open **Add-on Modules → Install Module** and paste the [versioned manifest URL](https://github.com/DT357/token-action-hud-cnc-reforged/releases/download/v0.1.1-beta.4/module.json). Enable socketlib, Token Action HUD Core and Reforged in **Manage Modules**. See the [release notes](Docs/RELEASE-0.1.1-beta.4.md) and [validation record](Docs/VALIDATION.md).
+**[0.1.1-beta.5](https://github.com/DT357/token-action-hud-cnc-reforged/releases/tag/v0.1.1-beta.5)** supports Castles & Crusades 2.1.1 and 2.1.2. Foundry now shows the verified badge through 14.371. The minimum remains 13.351.
+
+To install or upgrade from beta.4, go to **Foundry Setup → Add-on Modules → Install Module** and paste the [beta.5 manifest URL](https://github.com/DT357/token-action-hud-cnc-reforged/releases/download/v0.1.1-beta.5/module.json). In **Manage Modules**, enable socketlib, Token Action HUD Core and Reforged. Disable the original Token Action HUD Castles & Crusades. See the [release notes](Docs/RELEASE-0.1.1-beta.5.md) and [validation record](Docs/VALIDATION.md).
 
 **Saves** sits beside **Attributes** on the default character HUD. Choose an ability to open C&C’s saving throw dialog. **P** marks prime abilities. With a saved layout, use **Add Subgroup → Saves** under any heading. See [character saves](RELEASE-NOTES.md#character-saves) for details.
 
@@ -18,7 +20,7 @@ Initiative and Core token utilities require controlled tokens. Initiative uses e
 
 | Directory | Kind / ID | Version | Git state | Ownership |
 | --- | --- | --- | --- | --- |
-| This repository root | Module / `token-action-hud-cnc-reforged` | `0.1.1-beta.4` | `main`, inherited upstream history retained | DT357 |
+| This repository root | Module / `token-action-hud-cnc-reforged` | `0.1.1-beta.5` | `main`, inherited upstream history retained | DT357 |
 
 Canonical local path: `F:\Projects\Foundry Development\Modules\token-action-hud-cnc-reforged`.
 This is a standalone module repository. C&C is a reference dependency; there is no active system package here.
@@ -36,7 +38,7 @@ The maintainer-authorized public repository, source commit/push and `v0.1.1-beta
 | Component | Intended baseline | Verification status |
 | --- | --- | --- |
 | Foundry | 13.351 and 14.371 | See [validation](Docs/VALIDATION.md) for the exact local runs |
-| Castles & Crusades | 2.1.1 through 2.1.2 | Released 2.1.1 and local 2.1.2 development ZIP |
+| Castles & Crusades | 2.1.1 through 2.1.2 | See [validation](Docs/VALIDATION.md) for the versions tested with each beta |
 | Token Action HUD Core | 2.1.2 / API family 2.1 | Public group menu hook for TAH-01 |
 | socketlib | 1.1.3 | Separate dependency |
 | Node.js | 22.24.0 and 24.24.0 | Local test runtimes for v13 and v14 respectively |
@@ -75,7 +77,7 @@ npm run build
 npm run package:zip
 ```
 
-`check` validates syntax, transitive runtime imports/assets, manifest/allowlist, and 70 active tests, including required beta documentation. `verify:references` checks pinned commits, origins, clean checkouts, and selected hashes. `test:conformance` runs 13 tests against actual pinned system helpers and Core's managers, layout, handlers, and Item Macro extender. `test:compatibility` runs eight pristine-old-HUD defect reproductions. The last three commands require local references; none prove real client behavior.
+`check` validates syntax, transitive runtime imports/assets, manifest/allowlist, and 71 active tests, including required beta documentation. `verify:references` checks pinned commits, origins, clean checkouts, and selected hashes. `test:conformance` runs 13 tests against actual pinned system helpers and Core's managers, layout, handlers, and Item Macro extender. `test:compatibility` runs eight pristine-old-HUD defect reproductions. The last three commands require local references; none prove real client behavior.
 
 `build` stages 11 allowlisted files, including user-facing release notes, under `dist/token-action-hud-cnc-reforged/` and writes a SHA-256 inventory. Windows `package:zip` creates `dist/token-action-hud-cnc-reforged.zip`, then checks its entry list and every file's bytes. `module.json` is at the ZIP root. Versioned beta assets are under `dist/beta/`. Commands do not deploy or publish. Unexpected stale build files cause a failure instead of automatic deletion.
 

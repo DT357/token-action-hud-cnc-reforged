@@ -1,4 +1,8 @@
-# Reforged implementation handoff — 2026-12-27
+# Reforged implementation handoff — 2026-12-30
+
+## GitHub prerelease beta.5 — 2026-12-30
+
+The [validation record](../Docs/VALIDATION.md) covers the new Foundry 14.371 verification field. The candidate is in `dist/beta/0.1.1-beta.5/`. The beta.4 URL is pinned. Use the [beta.5 installation instructions](../Docs/RELEASE-0.1.1-beta.5.md) to upgrade. The Core 2.1.2 resize issue remains open.
 
 ## GitHub prerelease beta.4 — 2026-12-27
 

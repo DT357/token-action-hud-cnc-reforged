@@ -1,5 +1,9 @@
 # Token Action HUD C&C Reforged: implementation plan
 
+## 2026-12-30 — Foundry compatibility badge
+
+Set only the top-level verification field to the tested build, 14.371. Compare the beta.4 and beta.5 badges in Manage Modules on 13.351 and 14.371. Keep the existing installation limits and the Core resize workaround. See [validation](VALIDATION.md).
+
 ## 2026-12-27 — Character saves
 
 Beta.4 adds a custom Saves container with one system subgroup. Each owned character’s available abilities use distinct save actions. Delegate to `actor.sheet.requestAdjudication({ ability, save: true })` even with Ctrl, matching the sheet. An alternate sheet without this method gets a sheet shortcut. Keep Attributes, monster saves and user layouts intact. See [validation](VALIDATION.md).

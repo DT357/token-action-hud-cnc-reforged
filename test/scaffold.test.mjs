@@ -16,12 +16,21 @@ test("fork manifest uses its own identity, repository, and author list", () => {
   assert.ok(Array.isArray(manifest.authors));
   assert.ok(manifest.authors.some((author) => author.name === "FistanRaist"));
   assert.ok(manifest.authors.some((author) => author.name === "DT357"));
-  assert.equal(manifest.version, "0.1.1-beta.4");
+  assert.equal(manifest.version, "0.1.1-beta.5");
   assert.match(manifest.description, /beta/i);
   assert.match(manifest.description, /Core 2\.1\.2/);
-  assert.match(manifest.manifest, /\/releases\/download\/v0\.1\.1-beta\.4\/module\.json$/);
-  assert.match(manifest.download, /\/releases\/download\/v0\.1\.1-beta\.4\/token-action-hud-cnc-reforged\.zip$/);
-  assert.equal(manifest.compatibility.verified, undefined);
+  const release = `${manifest.url}/releases/download/v${manifest.version}`;
+  assert.equal(manifest.manifest, `${release}/module.json`);
+  assert.equal(manifest.download, `${release}/${moduleId}.zip`);
+  assert.equal(manifest.readme, `${manifest.url}/blob/v${manifest.version}/RELEASE-NOTES.md`);
+});
+
+test("manifest declares the verified Foundry build without changing installation limits", () => {
+  assert.deepEqual(manifest.compatibility, {
+    minimum: "13.351",
+    verified: "14.371",
+    maximum: "14.999",
+  });
 });
 
 test("manifest dependencies describe the intended modern baseline", () => {

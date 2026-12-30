@@ -1,5 +1,18 @@
 # Scaffold validation — 2026-10-04
 
+## 2026-12-30 — 0.1.1-beta.5 Foundry verification
+
+On Foundry 13.351 and 14.371, **Manage Modules** showed **Compatibility Unknown** for the public beta.4 ZIP. With the local beta.5 ZIP the same row showed the green verified badge and the localized verified tooltip. The checkbox stayed enabled and checked. Both builds recognized beta.5 as newer than beta.4. Later Foundry builds have their own compatibility checks.
+
+| Foundry / Node | Gameplay | Registration and Saves, prefixed route |
+| --- | ---: | ---: |
+| 13.351 / 22.24.0 | 44/44 | 8/8 |
+| 14.371 / 24.24.0 | 44/44 | 8/8 |
+
+- The 71 active tests passed on both Node versions. Each isolated world used published C&C 2.1.2, Core 2.1.2 and socketlib 1.1.3 with separate CK, owner and observer clients. No client resources failed. Server logs included fetch warnings during offline checks. The [Core resize issue](https://github.com/Larkinabout/fvtt-token-action-hud-core/issues/389) remains open.
+- The 11-file candidate is based on `ff780b40`. Only the manifest, release notes and entry point version comment changed in the ZIP. SHA-256 `5cb3ea53ce6e7948d4ba16b402ff1631ba10519995260a5308e81300898be7d3`.
+- Local evidence in the TLG workspace is under `.runtime-tests/token-action-hud-cnc-reforged/verified-20261230/verification.json` and the adjacent `verify5-20261230-*` runs. See the [beta.5 release notes](RELEASE-0.1.1-beta.5.md) for installation and known limitations.
+
 ## 2026-12-27 — 0.1.1-beta.4 character saves
 
 The same local beta.4 ZIP was installed in each disposable world. All 11 files matched source. SHA-256 `985ec3cf062b8d0685b753953fa8fd92ff93940557c036d979fa7d9269f75db8`. HUD source was `main` at `481b8a3c` plus the local compatibility and Saves changes. The C&C packages match the published 2.1.1 and development 2.1.2 hashes below.
